@@ -253,6 +253,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <div id="qEdit" style="margin-top:10px"></div>
   </details>
  </div>
+ <div class="card" data-card="coach">
+  <h2 class="hd">AI quest coach</h2>
+  <p class="sub">Tell the coach what you want to get better at and it suggests quests for you. Sign in to use it (10 a day).</p>
+  <label for="aiWish">What do you want to work on?</label>
+  <textarea id="aiWish" rows="2" maxlength="300" placeholder="e.g. Get fitter for my first 5 km run and stop scrolling at night"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn fit" id="aiGo">✨ Suggest quests</button></div>
+  <p class="note" id="aiMsg" role="status"></p>
+  <div id="aiList"></div>
+ </div>
  <div class="card" data-card="log">
   <h2 class="hd">Log progress</h2>
   <p class="sub">Saved money, studied, read a chapter? Log it to hit that goal's boss.</p>
@@ -616,7 +625,7 @@ const TEMPLATES=[
 const THEMES={sky:['Sky','#2f6bff','#2f6bff'],sakura:['Sakura','#ff8fb8','#d63f78'],lavender:['Lavender','#a78bfa','#7c4ddb'],ocean:['Ocean','#0e7490','#0891b2'],forest:['Forest','#2f7a4f','#16a34a'],sunset:['Sunset','#ff7a45','#e8541f'],midnight:['Midnight','#111827','#6d8dff'],mono:['Mono','#e5e7eb','#111827'],gold:['Gold','#1f1a10','#d4a017'],cherry:['Cherry','#b91c3c','#e11d48']};
 const DARKT=['midnight','gold'];
 const FONTS={nunito:'Nunito,system-ui,sans-serif',inter:'Inter,system-ui,sans-serif',fredoka:'Fredoka,system-ui,sans-serif',hand:'"Patrick Hand",cursive',serif:'"Playfair Display",Georgia,serif'};
-const CARDS={hero:'Hero & stats',quests:'Daily quests',log:'Log progress',bosses:'Active bosses'};
+const CARDS={hero:'Hero & stats',quests:'Daily quests',coach:'AI quest coach',log:'Log progress',bosses:'Active bosses'};
 const BADGES=[
  ['first','🌱','First step','Complete your first quest',s=>s.totalQuests>=1],
  ['q25','⭐','Questing','Complete 25 quests',s=>s.totalQuests>=25],
@@ -639,9 +648,9 @@ const BADGES=[
  ['exl','🏛️','Sightseer','Visit 5 landmarks',s=>Object.keys(s.explore||{}).filter(k=>k[0]==='L').length>=5],
  ['steps','👟','10K club','Log 10,000 steps in a day',s=>Object.values(s.steps||{}).some(n=>n>=10000)]];
 
-function defStyle(){return{theme:'sky',bg:'#2f6bff',acc:'#2f6bff',mode:'auto',font:'nunito',head:'pixel',cols:'auto',corner:20,dense:'comfy',title:'LifeQuesting',order:['hero','quests','log','bosses'],hide:[],av:{skin:'#f1c79e',hair:'short',hairC:'#3b2a1a',shirt:'#2f6bff',acc:'none',accC:'#ff4d6d',outfit:'tee',pet:'none',aura:'none',bgk:'plain'}}}
+function defStyle(){return{theme:'sky',bg:'#2f6bff',acc:'#2f6bff',mode:'auto',font:'nunito',head:'pixel',cols:'auto',corner:20,dense:'comfy',title:'LifeQuesting',order:['hero','quests','coach','log','bosses'],hide:[],av:{skin:'#f1c79e',hair:'short',hairC:'#3b2a1a',shirt:'#2f6bff',acc:'none',accC:'#ff4d6d',outfit:'tee',pet:'none',aura:'none',bgk:'plain'}}}
 function blank(){return{v:2,name:'',xp:0,coins:0,stats:{},realms:['fitness','health','study','money'],custom:{},quests:[],done:{},streak:0,best:0,lastFull:'',totalQuests:0,perfect:0,logs:0,styled:false,goals:[],weights:[],workouts:[],prs:0,rewards:[{id:uid(),t:'Movie night',c:80},{id:uid(),t:'Favourite snack',c:50},{id:uid(),t:'Something new for my hobby',c:400}],claims:[],badges:[],explore:{},steps:{},inv:{boost:0,magnet:0,shield:0},shielded:{},grantedLvl:1,wk:null,lw:null,partyMine:{},partyBonus:{},duelPaid:{},style:defStyle()}}
-function migrate(o){const s=Object.assign(blank(),o);s.style=Object.assign(defStyle(),o.style||{});s.style.av=Object.assign(defStyle().av,(o.style||{}).av||{});if(!s.style.title||s.style.title==='LifeQuest')s.style.title='LifeQuesting';
+function migrate(o){const s=Object.assign(blank(),o);s.style=Object.assign(defStyle(),o.style||{});s.style.av=Object.assign(defStyle().av,(o.style||{}).av||{});if(!s.style.title||s.style.title==='LifeQuest')s.style.title='LifeQuesting';if(Array.isArray(s.style.order)&&!s.style.order.includes('coach')){const i=s.style.order.indexOf('quests');s.style.order.splice(i<0?s.style.order.length:i+1,0,'coach')}
  if(!o.v){const map={str:'fitness',end:'fitness',vit:'health',wis:'mind'};s.stats={};Object.entries(o.stats||{}).forEach(([k,v])=>{const r=map[k]||'mind';s.stats[r]=(s.stats[r]||0)+v});
   s.quests=(o.quests||[]).map(q=>Object.assign({},q,{realm:map[q.stat]||q.realm||'health'}));s.realms=['fitness','health','mind','money','study'];
   s.goals=(o.goals||[]).map(g=>Object.assign({realm:g.type==='weight'?'fitness':'mind'},g,{type:g.type==='num'?(g.target>=g.start?'up':'down'):g.type}));s.v=2}
@@ -784,6 +793,23 @@ $('#qAdd').onclick=()=>{const t=$('#qT').value.trim();if(!t){$('#qT').focus();re
  const tg=parseFloat($('#qTg').value),un=$('#qUn').value,auto=parseTarget(t);const target=tg>0&&un?tg:(auto?auto.target:0),unit=tg>0&&un?un:(auto?auto.unit:'');
  S.quests.push({id:uid(),t,icon:realm(rk)[1],realm:rk,xp:+$('#qX').value,target,unit});$('#qT').value='';$('#qTg').value='';save();renderAll();toast('Quest added')};
 $('#qEdit').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.quests=S.quests.filter(q=>q.id!==b.dataset.del);recalcStreak();save();renderAll()});
+
+/* AI quest coach */
+let aiSug=[];
+function renderAi(){$('#aiList').innerHTML=aiSug.map((q,i)=>`<div class="quest"><span class="ico" aria-hidden="true">${esc(realm(q.realm)[1])}</span><span class="t">${esc(q.t)}<small>${q.xp} XP${q.target?` · ${q.target} ${esc(q.unit)}`:''}${q.why?` · ${esc(q.why)}`:''}</small></span><button class="btn sm fit" data-aiadd="${i}" ${q.added?'disabled style="opacity:.5"':''}>${q.added?'Added':'Add'}</button></div>`).join('')}
+$('#aiGo').onclick=async()=>{const wish=$('#aiWish').value.trim(),m=$('#aiMsg');
+ if(!SB_URL||!SB_KEY){m.textContent='The AI coach needs accounts switched on in this copy of the app.';return}
+ if(!me){m.textContent='Sign in first to use the AI coach.';openAcct();return}
+ if(!wish&&!S.goals.some(g=>!g.won)){m.textContent='Tell the coach what you want to work on.';$('#aiWish').focus();return}
+ const b=$('#aiGo');b.disabled=true;m.textContent='Thinking up quests…';aiSug=[];renderAi();
+ try{const c=await loadSb();const {data,error}=await c.functions.invoke('quest-coach',{body:{wish,realms:S.realms,goals:S.goals.filter(g=>!g.won).map(g=>g.t),have:S.quests.map(q=>q.t),level:levelOf(S.xp).lvl}});
+  if(error){let msg='The coach couldn\u2019t answer. Try again soon.';try{const j=await error.context.json();if(j&&j.error)msg=j.error}catch(_){}m.textContent=msg}
+  else{aiSug=(data.quests||[]).filter(q=>!S.quests.some(x=>x.t.toLowerCase()===q.t.toLowerCase()));m.textContent=aiSug.length?`Here are some ideas. Tap Add to make one a daily quest. (${data.used}/${data.limit} used today)`:'No new ideas this time. Try describing it differently.';renderAi()}
+ }catch(_){m.textContent='You seem to be offline. Try again when you\u2019re connected.'}
+ b.disabled=false};
+$('#aiList').addEventListener('click',e=>{const b=e.target.closest('[data-aiadd]');if(!b)return;const q=aiSug[+b.dataset.aiadd];if(!q||q.added)return;
+ if(S.quests.length>=15){toast('You can have up to 15 daily quests. Remove one first.');return}
+ const rk=S.realms.includes(q.realm)?q.realm:S.realms[0];S.quests.push({id:uid(),t:q.t,icon:realm(rk)[1],realm:rk,xp:q.xp,target:q.target||0,unit:q.target?q.unit:''});q.added=true;save();renderAll();renderAi();toast('Quest added')});
 
 /* goals */
 function latestWeight(){const w=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);return w.length?w[w.length-1].kg:null}
