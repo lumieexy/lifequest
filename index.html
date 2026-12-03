@@ -8,12 +8,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="LifeQuest">
+<meta name="apple-mobile-web-app-title" content="LifeQuesting">
 <script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>LifeQuest</title>
+<title>LifeQuesting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800;900&family=Inter:wght@400;600;800&family=Patrick+Hand&family=Fredoka:wght@400;600;700&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -184,7 +184,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <body>
 <header class="hud"><div class="wrap" style="padding-bottom:0">
  <div class="hudrow">
-  <span class="brand hd" id="appTitle">LifeQuest</span>
+  <img src="favicon.png" alt="" width="26" height="26" style="image-rendering:pixelated;border-radius:6px;flex:none"><span class="brand hd" id="appTitle">LifeQuesting</span>
   <span class="chip" title="Level">LV <span id="hLvl">1</span></span>
   <span class="chip" title="Day streak">🔥 <span id="hStreak">0</span></span>
   <span class="chip" title="Coins">🪙 <span id="hCoins">0</span></span>
@@ -432,7 +432,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  <div class="card">
   <h2 class="hd">Save &amp; profile</h2>
   <div class="row"><div><label for="pName">Hero name</label><input id="pName"></div><button class="btn fit" id="pSave">Save name</button></div>
-  <div class="row" style="margin-top:12px"><button class="btn" id="instBtn" hidden>📲 Install LifeQuest app</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="instBtn" hidden>📲 Install LifeQuesting app</button></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" id="pExport">Copy save code</button></div>
   <div class="row" style="margin-top:8px"><div><label for="pImport">Load a save code</label><input id="pImport" placeholder="Paste a save code"></div><button class="btn ghost fit" id="pLoad">Load</button></div>
   <p class="note" id="saveNote">Progress is saved in this browser. Sign in to back it up to the cloud and use it on any device, or copy your save code.</p>
@@ -457,7 +457,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <div class="row"><div><label for="lCols">Columns</label><select id="lCols"><option value="auto">Two on big screens</option><option value="one">Always one</option></select></div>
    <div><label for="lCorner">Corners</label><select id="lCorner"><option value="20">Round</option><option value="10">Soft</option><option value="3">Square</option></select></div>
    <div><label for="lDense">Spacing</label><select id="lDense"><option value="comfy">Roomy</option><option value="compact">Compact</option></select></div></div>
-   <div class="row" style="margin-top:8px"><div><label for="lTitle">App name</label><input id="lTitle" maxlength="20" placeholder="LifeQuest"></div></div>
+   <div class="row" style="margin-top:8px"><div><label for="lTitle">App name</label><input id="lTitle" maxlength="20" placeholder="LifeQuesting"></div></div>
   </div>
   <div class="sec"><h3>Today screen</h3><p class="note" style="margin-top:0">Show, hide and reorder the cards.</p><ul class="order" id="orderList"></ul></div>
  </div>
@@ -489,7 +489,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <li>Open this page in <b>Safari</b>.</li>
    <li>Tap the <b>Share</b> button <span aria-hidden="true">(□↑)</span>.</li>
    <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
-   <li>Tap <b>Add</b>. LifeQuest opens full-screen like a normal app.</li>
+   <li>Tap <b>Add</b>. LifeQuesting opens full-screen like a normal app.</li>
   </ol>
  </div></div>
 <div class="modal" id="onboard" hidden>
@@ -639,9 +639,9 @@ const BADGES=[
  ['exl','🏛️','Sightseer','Visit 5 landmarks',s=>Object.keys(s.explore||{}).filter(k=>k[0]==='L').length>=5],
  ['steps','👟','10K club','Log 10,000 steps in a day',s=>Object.values(s.steps||{}).some(n=>n>=10000)]];
 
-function defStyle(){return{theme:'sky',bg:'#2f6bff',acc:'#2f6bff',mode:'auto',font:'nunito',head:'pixel',cols:'auto',corner:20,dense:'comfy',title:'LifeQuest',order:['hero','quests','log','bosses'],hide:[],av:{skin:'#f1c79e',hair:'short',hairC:'#3b2a1a',shirt:'#2f6bff',acc:'none',accC:'#ff4d6d',outfit:'tee',pet:'none',aura:'none',bgk:'plain'}}}
+function defStyle(){return{theme:'sky',bg:'#2f6bff',acc:'#2f6bff',mode:'auto',font:'nunito',head:'pixel',cols:'auto',corner:20,dense:'comfy',title:'LifeQuesting',order:['hero','quests','log','bosses'],hide:[],av:{skin:'#f1c79e',hair:'short',hairC:'#3b2a1a',shirt:'#2f6bff',acc:'none',accC:'#ff4d6d',outfit:'tee',pet:'none',aura:'none',bgk:'plain'}}}
 function blank(){return{v:2,name:'',xp:0,coins:0,stats:{},realms:['fitness','health','study','money'],custom:{},quests:[],done:{},streak:0,best:0,lastFull:'',totalQuests:0,perfect:0,logs:0,styled:false,goals:[],weights:[],workouts:[],prs:0,rewards:[{id:uid(),t:'Movie night',c:80},{id:uid(),t:'Favourite snack',c:50},{id:uid(),t:'Something new for my hobby',c:400}],claims:[],badges:[],explore:{},steps:{},inv:{boost:0,magnet:0,shield:0},shielded:{},grantedLvl:1,wk:null,lw:null,partyMine:{},partyBonus:{},duelPaid:{},style:defStyle()}}
-function migrate(o){const s=Object.assign(blank(),o);s.style=Object.assign(defStyle(),o.style||{});s.style.av=Object.assign(defStyle().av,(o.style||{}).av||{});
+function migrate(o){const s=Object.assign(blank(),o);s.style=Object.assign(defStyle(),o.style||{});s.style.av=Object.assign(defStyle().av,(o.style||{}).av||{});if(!s.style.title||s.style.title==='LifeQuest')s.style.title='LifeQuesting';
  if(!o.v){const map={str:'fitness',end:'fitness',vit:'health',wis:'mind'};s.stats={};Object.entries(o.stats||{}).forEach(([k,v])=>{const r=map[k]||'mind';s.stats[r]=(s.stats[r]||0)+v});
   s.quests=(o.quests||[]).map(q=>Object.assign({},q,{realm:map[q.stat]||q.realm||'health'}));s.realms=['fitness','health','mind','money','study'];
   s.goals=(o.goals||[]).map(g=>Object.assign({realm:g.type==='weight'?'fitness':'mind'},g,{type:g.type==='num'?(g.target>=g.start?'up':'down'):g.type}));s.v=2}
@@ -671,7 +671,7 @@ function applyStyle(st){st=st||(S?S.style:defStyle());const r=document.documentE
  r.setProperty('--radius',st.corner+'px');r.setProperty('--pad',st.dense==='compact'?'12px':'18px');r.setProperty('--gap',st.dense==='compact'?'10px':'16px');
  if(st.mode==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',st.mode);
  document.body.classList.toggle('one',st.cols==='one');document.body.classList.toggle('compact',st.dense==='compact');
- $('#appTitle').textContent=st.title||'LifeQuest';document.title=st.title||'LifeQuest';
+ $('#appTitle').textContent=st.title||'LifeQuesting';document.title=st.title||'LifeQuesting';
  const g=$('#todayGrid');st.order.forEach(k=>{const c=g.querySelector(`[data-card="${k}"]`);if(c){g.appendChild(c);c.hidden=st.hide.includes(k)}})}
 function setStyle(p){Object.assign(S.style,p);S.styled=true;checkBadges();save();applyStyle();renderAll()}
 function themeButtons(active){return Object.entries(THEMES).map(([k,[n,b,a]])=>`<button type="button" data-theme-k="${k}" aria-pressed="${k===active}"><span class="sw"><i style="background:${b}"></i><i style="background:${a}"></i><i style="background:#ffc53d"></i></span>${n}</button>`).join('')}
@@ -923,7 +923,7 @@ $('#themePick').addEventListener('click',e=>{const b=e.target.closest('[data-the
 $('#cBg').addEventListener('input',e=>setStyle({bg:e.target.value,theme:'custom'}));$('#cAcc').addEventListener('input',e=>setStyle({acc:e.target.value,theme:'custom'}));
 $('#cMode').onchange=e=>setStyle({mode:e.target.value});$('#fBody').onchange=e=>setStyle({font:e.target.value});$('#fHead').onchange=e=>setStyle({head:e.target.value});
 $('#lCols').onchange=e=>setStyle({cols:e.target.value});$('#lCorner').onchange=e=>setStyle({corner:+e.target.value});$('#lDense').onchange=e=>setStyle({dense:e.target.value});
-$('#lTitle').addEventListener('input',e=>setStyle({title:e.target.value.trim()||'LifeQuest'}));
+$('#lTitle').addEventListener('input',e=>setStyle({title:e.target.value.trim()||'LifeQuesting'}));
 const AVK={aSkin:'skin',aHair:'hair',aHairC:'hairC',aShirt:'shirt',aAcc:'acc',aAccC:'accC',aOut:'outfit',aPet:'pet',aAura:'aura',aBgk:'bgk'};
 Object.keys(AVK).forEach(id=>$('#'+id).addEventListener('input',e=>{const k=AVK[id];if(ITEMS[k]&&!isUnlocked(k,e.target.value)){toast('That item is still locked');renderStyle();return}S.style.av[k]=e.target.value;setStyle({})}));
 $('#orderList').addEventListener('click',e=>{const u=e.target.closest('[data-up]'),d=e.target.closest('[data-dn]'),o=[...S.style.order];
@@ -1042,7 +1042,7 @@ async function cloudPull(){const {data,error}=await sb.from('saves').select('dat
 $('#acSync').onclick=async()=>{await cloudPush();toast(lastPush?'Backed up ☁️':'Back-up failed. Check your connection.')};
 $('#acDelete').onclick=()=>ask('Delete your account? This removes your cloud save, friends, chats and party quests for good. Your progress on this device stays.',async()=>{const {error}=await sb.rpc('delete_my_account');if(error){toast('Couldn’t delete: '+error.message);return}await sb.auth.signOut();$('#acctBox').hidden=true;toast('Account deleted')});
 /* feedback */
-let fbK='review',fbS=0;const FBK={review:['Your review','What do you love about LifeQuest? What could be better?'],idea:['What should we add or change?','Describe the feature or change you’d like'],bug:['What went wrong?','What did you do, what happened, and what did you expect?']};
+let fbK='review',fbS=0;const FBK={review:['Your review','What do you love about LifeQuesting? What could be better?'],idea:['What should we add or change?','Describe the feature or change you’d like'],bug:['What went wrong?','What did you do, what happened, and what did you expect?']};
 function openFb(k){if(!SB_URL||!SB_KEY){toast('Feedback isn’t switched on in this copy of the app yet');return}fbK=k||'review';$('#fbBox').hidden=false;$('#fbMsgOut').textContent='';if(me&&me.email&&!$('#fbEmail').value)$('#fbEmail').value=me.email;renderFb();$('#fbMsg').focus()}
 function renderFb(){$$('#fbKinds [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===fbK));$('#fbStarsRow').hidden=fbK!=='review';$('#fbLab').textContent=FBK[fbK][0];$('#fbMsg').placeholder=FBK[fbK][1];
  $('#fbStars').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===fbS}" aria-label="${n} star${n>1?'s':''}" data-star="${n}" style="background:none;font-size:30px;min-height:44px;width:44px;padding:0;filter:${n<=fbS?'none':'grayscale(1) opacity(.4)'}">⭐</button>`).join('')}
@@ -1052,7 +1052,7 @@ $('#fbStars').addEventListener('click',e=>{const b=e.target.closest('[data-star]
 $('#fbClose').onclick=()=>{$('#fbBox').hidden=true};
 $('#fbGo').onclick=async()=>{const msg=$('#fbMsg').value.trim(),em=$('#fbEmail').value.trim(),o=$('#fbMsgOut');if(fbK==='review'&&!fbS){o.textContent='Tap a star rating first.';return}if(fbK!=='review'&&!msg){o.textContent='Write a few words first.';return}
  try{await loadSb()}catch(_){o.textContent='Couldn’t reach the server. Try again later.';return}
- $('#fbGo').disabled=true;const info=`LifeQuest · Lv ${S?levelOf(S.xp).lvl:1} · ${innerWidth}px · ${navigator.userAgent}`.slice(0,1000);
+ $('#fbGo').disabled=true;const info=`LifeQuesting · Lv ${S?levelOf(S.xp).lvl:1} · ${innerWidth}px · ${navigator.userAgent}`.slice(0,1000);
  const {error}=await sb.from('feedback').insert({kind:fbK,rating:fbK==='review'?fbS:null,message:msg.slice(0,4000)||null,email:em||null,user_id:me?me.id:null,info});$('#fbGo').disabled=false;
  if(error){o.textContent='Couldn’t send: '+error.message;return}$('#fbMsg').value='';fbS=0;$('#fbBox').hidden=true;toast('Thank you for your feedback! 💜')};
 /* admin */
@@ -1216,7 +1216,7 @@ let instEvt=null;
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function instShow(){const ok=!STANDALONE&&(instEvt||IOS);$('#mInst').hidden=!ok;const h=$('#instBtn');if(h)h.hidden=!ok}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instShow()});
-window.addEventListener('appinstalled',()=>{instEvt=null;$('#mInst').hidden=true;const h=$('#instBtn');if(h)h.hidden=true;toast('LifeQuest is on your home screen 🎉')});
+window.addEventListener('appinstalled',()=>{instEvt=null;$('#mInst').hidden=true;const h=$('#instBtn');if(h)h.hidden=true;toast('LifeQuesting is on your home screen 🎉')});
 async function doInstall(){closeMore();if(instEvt){instEvt.prompt();await instEvt.userChoice.catch(()=>{});instEvt=null;instShow();return}
  if(IOS){$('#instBox').hidden=false;return}toast('Use your browser menu → Install app / Add to Home screen')}
 $('#mInst').onclick=doInstall;document.addEventListener('click',e=>{if(e.target.closest('#instBtn'))doInstall()});

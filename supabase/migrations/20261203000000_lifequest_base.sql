@@ -1,8 +1,8 @@
--- LifeQuest base database. Safe to run more than once.
+-- LifeQuesting base database. Safe to run more than once.
 -- Future database changes: add a NEW file in this folder named
 -- YYYYMMDDHHMMSS_what_changed.sql. GitHub applies it to Supabase automatically.
 
--- LifeQuest social features: run this once in Supabase > SQL Editor.
+-- LifeQuesting social features: run this once in Supabase > SQL Editor.
 -- Safe to re-run: it creates what is missing and replaces policies and functions.
 
 create extension if not exists pgcrypto;
@@ -203,7 +203,7 @@ exception when undefined_object then
   raise notice 'Realtime publication not found; live updates are off until you enable Realtime.';
 end $$;
 
--- 8. Cloud saves: your whole LifeQuest progress, so it follows you to any device
+-- 8. Cloud saves: your whole LifeQuesting progress, so it follows you to any device
 create table if not exists public.saves (
   user_id uuid primary key references auth.users on delete cascade default auth.uid(),
   data jsonb not null,
