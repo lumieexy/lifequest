@@ -563,6 +563,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  <div class="card" role="dialog" aria-modal="true" aria-labelledby="admT" style="width:min(980px,100%);max-height:90vh;overflow:auto">
   <div class="row" style="align-items:center;flex-wrap:nowrap"><h2 class="hd" id="admT" style="flex:1;margin:0">Admin dashboard</h2><button class="btn ghost sm fit" id="admRefresh">Refresh</button><button class="x" id="admClose" aria-label="Close">✕</button></div>
   <p class="note" id="admMsg"></p>
+  <div class="sec" style="border-top:0;margin-top:4px;padding-top:0"><h3>🛠️ Creator tools (only you see these)</h3>
+   <p class="note" style="margin:0 0 8px" id="crNote"></p>
+   <div class="row" style="gap:8px;flex-wrap:wrap">
+    <button class="btn fit" id="crToggle">Unlock everything</button>
+    <button class="btn ghost fit" id="crPU">Fill power-ups (99 each)</button>
+    <button class="btn ghost fit" id="crCoins">+1,000 coins</button>
+   </div>
+   <div class="row" style="margin-top:8px;align-items:flex-end"><div><label for="crLvl">Set hero level (1–99)</label><input id="crLvl" type="number" min="1" max="99" inputmode="numeric"></div><button class="btn ghost fit" id="crLvlGo">Set level</button></div>
+  </div>
   <div class="stats" id="admTiles" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
   <div class="sec"><h3>Sign-ups in the last 30 days</h3><div class="steps7" id="admBars" style="height:90px"></div></div>
   <div class="sec"><h3>Feedback</h3><div class="lines" id="admFbK"></div><div id="admFb"></div></div>
@@ -679,7 +688,7 @@ const ITEMNAME={hair:'hair',outfit:'outfit',acc:'accessory',pet:'pet',aura:'aura
 const PU={boost:['⚡','XP Boost','Double XP for 24 hours'],magnet:['🧲','Coin Magnet','Double coins for 24 hours'],shield:['🛡️','Streak Shield','Saves your streak if you miss a day (used automatically)']};
 function puFor(l){if(l<2)return null;return['shield','boost','magnet'][(l-2)%3]}
 function unlockedAt(l){const out=[];Object.entries(ITEMS).forEach(([k,list])=>list.forEach(([id,n,lv])=>{if(lv===l)out.push([k,id,n])}));return out}
-function isUnlocked(k,id){const it=ITEMS[k].find(x=>x[0]===id);return !it||it[2]<=levelOf(S?S.xp:0).lvl}
+function isUnlocked(k,id){if(S&&S.creator&&isAdm)return true;const it=ITEMS[k].find(x=>x[0]===id);return !it||it[2]<=levelOf(S?S.xp:0).lvl}
 function grantLevels(){const lvl=levelOf(S.xp).lvl;S.inv=S.inv||{boost:0,magnet:0,shield:0};let from=(S.grantedLvl||1)+1;const msgs=[];
  for(let l=from;l<=lvl;l++){const p=puFor(l);if(p){S.inv[p]=(S.inv[p]||0)+1;msgs.push(PU[p][1])}unlockedAt(l).forEach(([,,n])=>msgs.push(n))}
  if(lvl>(S.grantedLvl||1))S.grantedLvl=lvl;return msgs}
@@ -904,7 +913,7 @@ $('#puBox').addEventListener('click',e=>{const b=e.target.closest('[data-pu]');i
 function renderStyle(){const st=S.style;$('#themePick').innerHTML=themeButtons(st.theme);
  $('#cBg').value=st.bg;$('#cAcc').value=st.acc;$('#cMode').value=st.mode;$('#fBody').value=st.font;$('#fHead').value=st.head;$('#lCols').value=st.cols;$('#lCorner').value=String(st.corner);$('#lDense').value=st.dense;
  if(document.activeElement!==$('#lTitle'))$('#lTitle').value=st.title;
- const a=st.av,lv=levelOf(S.xp).lvl,AVF={hair:'hair',outfit:'outfit',acc:'acc',pet:'pet',aura:'aura',bgk:'bgk'};$$('[data-item]').forEach(sel=>{const k=sel.dataset.item;sel.innerHTML=ITEMS[k].map(([id,n,l])=>`<option value="${id}"${l>lv?' disabled':''}${a[k]===id?' selected':''}>${esc(n)}${l>lv?` 🔒 Lv ${l}`:''}</option>`).join('')});
+ const a=st.av,lv=(S.creator&&isAdm)?999:levelOf(S.xp).lvl,AVF={hair:'hair',outfit:'outfit',acc:'acc',pet:'pet',aura:'aura',bgk:'bgk'};$$('[data-item]').forEach(sel=>{const k=sel.dataset.item;sel.innerHTML=ITEMS[k].map(([id,n,l])=>`<option value="${id}"${l>lv?' disabled':''}${a[k]===id?' selected':''}>${esc(n)}${l>lv?` 🔒 Lv ${l}`:''}</option>`).join('')});
  $('#aSkin').value=a.skin;$('#aHairC').value=a.hairC;$('#aShirt').value=a.shirt;$('#aAccC').value=a.accC;
  const nx=Object.values(ITEMS).flat().filter(x=>x[2]>lv).sort((x,y)=>x[2]-y[2])[0];$('#lockNote').textContent=nx?`🔒 Next unlock at level ${nx[2]}: ${nx[1]}. Level up to unlock more.`:'You\u2019ve unlocked every item!';
  $('#orderList').innerHTML=st.order.map((k,i)=>`<li><input type="checkbox" id="sh_${k}" data-show="${k}" ${st.hide.includes(k)?'':'checked'} style="width:22px;min-height:22px"><span><label for="sh_${k}" style="display:inline;font-size:15px">${esc(CARDS[k])}</label></span><button class="btn ghost sm fit" data-up="${i}" aria-label="Move ${esc(CARDS[k])} up" ${i===0?'disabled style="opacity:.4"':''}>↑</button><button class="btn ghost sm fit" data-dn="${i}" aria-label="Move ${esc(CARDS[k])} down" ${i===st.order.length-1?'disabled style="opacity:.4"':''}>↓</button></li>`).join('');
@@ -993,7 +1002,7 @@ async function afterAuth(){if(chan){sb.removeChannel(chan);chan=null}
  myProf=data;if(!myProf){let pend='';try{pend=localStorage.getItem('lq-pending-user')||''}catch(_){}if(pend&&await makeProfile(pend))return;socShow(['sSignIn']);$('#acctBox').hidden=false;acView('acPick');$('#pkUser').value=pend;return}
  try{localStorage.removeItem('lq-pending-user')}catch(_){}
  socShow(['sMe','sFriends','sParty','sDuels']);$('#acctName').textContent='@'+myProf.username;if(!$('#acctBox').hidden&&!$('#acOff').hidden||!$('#acPick').hidden)$('#acctBox').hidden=true;
- sb.rpc('touch_me').then(()=>{},()=>{});sb.rpc('is_admin').then(r=>{isAdm=r.data===true;renderAcct()},()=>{});
+ sb.rpc('touch_me').then(()=>{},()=>{});sb.rpc('is_admin').then(r=>{isAdm=r.data===true;renderAcct();if(isAdm&&S&&S.creator)renderAll()},()=>{});
  await cloudPull();syncNow();subscribe();loadSocial();renderAcct()}
 async function makeProfile(u){u=u.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(u)){$('#pkMsg').textContent='Use 3–20 lowercase letters, numbers or _.';return false}
  const {error}=await sb.from('profiles').insert({id:me.id,username:u,hero:heroCard()});
@@ -1048,7 +1057,7 @@ $('#fbGo').onclick=async()=>{const msg=$('#fbMsg').value.trim(),em=$('#fbEmail')
  if(error){o.textContent='Couldn’t send: '+error.message;return}$('#fbMsg').value='';fbS=0;$('#fbBox').hidden=true;toast('Thank you for your feedback! 💜')};
 /* admin */
 let admD=null,admK='';
-$('#acAdmin').onclick=()=>{$('#acctBox').hidden=true;$('#admBox').hidden=false;loadAdmin()};$('#admClose').onclick=()=>{$('#admBox').hidden=true};$('#admRefresh').onclick=loadAdmin;
+$('#acAdmin').onclick=()=>{$('#acctBox').hidden=true;$('#admBox').hidden=false;renderCreator();loadAdmin()};$('#admClose').onclick=()=>{$('#admBox').hidden=true};$('#admRefresh').onclick=loadAdmin;
 async function loadAdmin(){$('#admMsg').textContent='Loading…';const [st,fb]=await Promise.all([sb.rpc('admin_stats'),sb.from('feedback').select('*').order('created_at',{ascending:false}).limit(300)]);
  if(st.error){$('#admMsg').textContent='Couldn’t load: '+st.error.message;return}admD=typeof st.data==='string'?JSON.parse(st.data):st.data;admD.fb=fb.data||[];$('#admMsg').textContent='';renderAdmin()}
 function renderAdmin(){const d=admD||{},N=v=>Number(v||0).toLocaleString();
@@ -1191,6 +1200,16 @@ $('#wDate').value=today();
 applyStyle();
 if(S){S.inv=S.inv||{boost:0,magnet:0,shield:0};S.shielded=S.shielded||{};const g=grantLevels();useShieldIfNeeded();recalcStreak();save();renderAll();if(g.length)setTimeout(()=>toast(`Level rewards added: ${g.slice(0,4).join(', ')}${g.length>4?'…':''}`),600)}else showOnboard();
 show(location.hash.slice(1)||'today');
+
+/* admin creator tools */
+function xpForLevel(L){let xp=0;for(let l=1;l<L;l++)xp+=100+(l-1)*50;return xp}
+function renderCreator(){if(!S)return;const on=!!S.creator;$('#crToggle').textContent=on?'Turn off Creator mode':'Unlock everything';$('#crToggle').className=on?'btn ghost fit':'btn fit';
+ $('#crNote').textContent=on?'Creator mode is ON: every outfit, accessory, pet, aura and background is unlocked. Your weekly duel XP is not affected.':'Unlock all items, fill power-ups and set your level for testing. Weekly duel XP isn’t changed, so duels stay fair.';$('#crLvl').value=levelOf(S.xp).lvl}
+function crGuard(){if(!isAdm||!S){toast('Admins only');return false}return true}
+$('#crToggle').onclick=()=>{if(!crGuard())return;S.creator=!S.creator;save();renderAll();renderCreator();toast(S.creator?'🛠️ Creator mode on: everything unlocked':'Creator mode off')};
+$('#crPU').onclick=()=>{if(!crGuard())return;S.inv=S.inv||{};Object.keys(PU).forEach(k=>S.inv[k]=99);save();renderAll();toast('Power-ups filled: 99 of each')};
+$('#crCoins').onclick=()=>{if(!crGuard())return;S.coins=(S.coins||0)+1000;save();renderAll();toast('+1,000 coins 🪙')};
+$('#crLvlGo').onclick=()=>{if(!crGuard())return;const L=Math.min(99,Math.max(1,Math.round(+$('#crLvl').value||1)));S.xp=xpForLevel(L);S.grantedLvl=Math.min(S.grantedLvl||1,L);const g=grantLevels();save();renderAll();renderCreator();toast(`Hero is now level ${L}`+(g.length?` · ${g.length} rewards added`:''))};
 /* installable web app */
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let instEvt=null;
