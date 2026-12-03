@@ -1,6 +1,6 @@
 // Offline support: LifeQuest keeps working with no signal (e.g. underground at an MRT station).
-const V = 'lifequest-v1';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
+const V = 'lifequest-v2';
+const CORE = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
@@ -14,10 +14,10 @@ self.addEventListener('fetch', e => {
   const mine = u.origin === location.origin;
   const lib = u.hostname === 'cdn.jsdelivr.net' || u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
   if (!mine && !lib) return; // never cache Supabase data (friends, chat, saves)
-  if (mine && (r.mode === 'navigate' || u.pathname.endsWith('/index.html'))) {
+  if (mine && (r.mode === 'navigate' || u.pathname.endsWith('/index.html') || u.pathname.endsWith('/config.js'))) {
     // Newest version when online, saved copy when offline.
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put('./index.html', c)); return res; })
-      .catch(() => caches.match('./index.html')));
+    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put(r.mode === 'navigate' ? './index.html' : r, c)); return res; })
+      .catch(() => caches.match(r).then(m => m || caches.match('./index.html'))));
     return;
   }
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {

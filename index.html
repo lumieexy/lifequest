@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LifeQuest">
+<script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -969,7 +970,7 @@ $('#stAdd').onclick=()=>{const n=parseInt($('#stN').value);if(isNaN(n)||n<0||n>1
 
 
 /* ---------- social (Supabase) ---------- */
-const SB_URL='',SB_KEY=''; // Supabase > Project Settings > API: project URL and publishable (anon) key
+const LQC=window.LIFEQUEST_CONFIG||{},SB_URL=(LQC.supabaseUrl||'').trim(),SB_KEY=(LQC.supabaseKey||'').trim(); // Supabase > Project Settings > API: project URL and publishable (anon) key
 let sb=null,sbLoad=null,me=null,myProf=null,chan=null,chatWith=null,signup=false,syncT=null;
 let soc={rows:[],prof:{},party:[],done:[],duels:[],unread:{}};
 function weekStart(d){const x=d?new Date(d):new Date();x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)}

@@ -5,10 +5,12 @@
 3. Open **Project Settings > API** (or **Data API**) and copy:
    - the **Project URL** (looks like `https://abcd1234.supabase.co`)
    - the **publishable / anon key** (safe to put in a website; never use the `service_role` / secret key)
-4. In `index.html`, find this line near the end and paste them in:
-   `const SB_URL='',SB_KEY='';`
+4. Open `config.js` (on GitHub: tap the file, then the pencil ✏️ to edit) and paste them between the quotes:
+   `supabaseUrl: 'https://abcd1234.supabase.co',`
+   `supabaseKey: 'sb_publishable_…',`
+   Commit the change. Netlify publishes it automatically within a minute.
 5. In Supabase, go to **Authentication > URL Configuration** and set **Site URL** to your Netlify address (and add it under Redirect URLs), so sign-up confirmation and password-reset emails link back to the app.
-6. Upload the new `index.html` to Netlify, open it and create your own account.
+6. Open your Netlify address and create your own account.
 7. Make yourself an admin: in SQL Editor run (with your email)
    `insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';`
    Then reload the app: **Account > Admin dashboard** shows players, sign-ups, feedback, ratings and reports.
