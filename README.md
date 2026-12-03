@@ -6,6 +6,7 @@ Level up your real life. LifeQuesting turns fitness, money, study and everyday g
 
 - **Installable web app**: add it to your home screen on iPhone or Android, and it works offline.
 - **No build step**: plain HTML, CSS and JavaScript in `index.html`.
+- **AI quest coach**: describe what you want to work on and Google Gemini suggests daily quests you can add in one tap (signed-in players, 10 a day).
 - **Optional accounts**: Supabase for sign-in, cloud save, friends, chat and feedback. See [SETUP-FRIENDS.md](SETUP-FRIENDS.md) and `supabase/schema.sql`.
 
 Built by Lumi Lee · [github.com/lumieexy](https://github.com/lumieexy)
