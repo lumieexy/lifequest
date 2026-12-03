@@ -1,0 +1,3 @@
+# Minimal Supabase CLI settings. Only used by the GitHub workflow that
+# applies files in supabase/migrations to the LifeQuest database.
+project_id = "lifequest"
