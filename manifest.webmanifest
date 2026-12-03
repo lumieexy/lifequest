@@ -1,0 +1,23 @@
+{
+  "name": "LifeQuest – Level up your real life",
+  "short_name": "LifeQuest",
+  "description": "Turn fitness, money, study and life goals into an RPG. Daily quests, bosses, Singapore MRT collecting and friends.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2f6bff",
+  "theme_color": "#2f6bff",
+  "categories": ["health", "lifestyle", "productivity", "games"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today's quests", "url": "./#today" },
+    { "name": "Explore", "url": "./#explore" },
+    { "name": "Friends", "url": "./#social" }
+  ]
+}

@@ -1,0 +1,9 @@
+# LifeQuest
+
+Level up your real life. LifeQuest turns fitness, money, study and everyday goals into an RPG: daily quests, boss battles for big goals, a customisable pixel hero, Singapore MRT and landmark collecting, step tracking, and friends with party quests and weekly duels.
+
+- **Installable web app**: add it to your home screen on iPhone or Android, and it works offline.
+- **No build step**: plain HTML, CSS and JavaScript in `index.html`.
+- **Optional accounts**: Supabase for sign-in, cloud save, friends, chat and feedback. See [SETUP-FRIENDS.md](SETUP-FRIENDS.md) and `supabase/schema.sql`.
+
+Built by Lumi Lee · [github.com/lumieexy](https://github.com/lumieexy)
