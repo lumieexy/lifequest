@@ -1,4 +1,4 @@
-name: Update LifeQuest database
+name: Update LifeQuesting database
 
 # Runs when database files change on main, or when you press "Run workflow".
 on:

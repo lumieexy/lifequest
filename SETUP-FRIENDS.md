@@ -1,4 +1,4 @@
-# Turning on LifeQuest accounts, cloud saves, friends and feedback
+# Turning on LifeQuesting accounts, cloud saves, friends and feedback
 
 1. Go to supabase.com and create a **new project** (Region: Singapore). Save the database password somewhere safe.
 2. Open **SQL Editor**, paste everything from `supabase/schema.sql`, and click **Run**. It is safe to run again later.

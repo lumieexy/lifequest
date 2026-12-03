@@ -1,5 +1,5 @@
-// Offline support: LifeQuest keeps working with no signal (e.g. underground at an MRT station).
-const V = 'lifequest-v2';
+// Offline support: LifeQuesting keeps working with no signal (e.g. underground at an MRT station).
+const V = 'lifequesting-v3';
 const CORE = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
