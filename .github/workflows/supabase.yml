@@ -7,6 +7,7 @@ on:
     paths:
       - "supabase/migrations/**"
       - "supabase/functions/**"
+      - ".github/workflows/supabase.yml"
   workflow_dispatch:
 
 env:
