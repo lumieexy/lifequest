@@ -66,4 +66,4 @@ jobs:
 
       - name: Deploy the AI quest coach function
         if: env.SKIP != '1'
-        run: npx --yes supabase@latest functions deploy quest-coach --project-ref "$SUPABASE_PROJECT_REF" --use-api
+        run: npx --yes supabase@latest functions deploy quest-coach --remote="$SUPABASE_PROJECT_REF" --use-api --yes
