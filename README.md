@@ -12,29 +12,3 @@ Built by Lumi Lee · [github.com/lumieexy](https://github.com/lumieexy)
 
 Live at **[lifequesting.netlify.app](https://lifequesting.netlify.app)**.
 
-## Automatic updates from GitHub (set up once)
-
-GitHub is the one place to update LifeQuesting. Netlify republishes the website by itself, and new database changes go to Supabase by themselves. LifeQuesting uses its **own** Supabase project, separate from BowCount.
-
-**Netlify (website):** in Netlify open **lifequesting**, go to **Site configuration → Build & deploy → Continuous deployment → Link repository**, choose **GitHub**, then pick **lumieexy/lifequest** and branch **main**. Leave the build command empty and the publish directory as `.`. `netlify.toml` already holds these settings. Every push to `main` updates lifequesting.netlify.app within about a minute.
-
-**Supabase (database):** the workflow in `.github/workflows/supabase.yml` applies new files in `supabase/migrations/` to the LifeQuesting database.
-1. In the LifeQuesting Supabase project, click **Connect** at the top and copy the **Session pooler** connection string (it starts with `postgresql://postgres.rzlujehwuwafnymfowjt`). Put your database password in place of `[YOUR-PASSWORD]`.
-2. In GitHub, open this repo, then go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `SUPABASE_DB_URL` and paste that connection string as the value.
-3. Open the **Actions** tab, choose **Update LifeQuesting database**, and click **Run workflow** once to check it works.
-
-To change the database later, add a new file in `supabase/migrations/` named like `20270115093000_add_pets.sql`. Never edit old migration files.
-
-**App settings:** `config.js` holds the Supabase Project URL and the publishable key. The publishable key is safe in a website. Never put the service_role or secret key in this repo.
-
-## Make the emails say LifeQuesting
-
-In Supabase, go to **Authentication → Emails → Templates**. For each template, set the subject and paste in the matching file from `supabase/emails/`:
-
-| Template | Subject | File |
-|---|---|---|
-| Confirm signup | Confirm your LifeQuesting account | `confirm-signup.html` |
-| Reset password | Reset your LifeQuesting password | `reset-password.html` |
-| Change email address | Confirm your new LifeQuesting email | `change-email.html` |
-
-Then go to **Authentication → URL Configuration**. Set **Site URL** to `https://lifequesting.netlify.app` and add `https://lifequesting.netlify.app/**` under **Redirect URLs**, so the email buttons open the app.
