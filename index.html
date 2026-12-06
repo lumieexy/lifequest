@@ -986,7 +986,7 @@ $('#exScan').onclick=()=>{const m=$('#exMsg');if(!navigator.geolocation){m.textC
  m.textContent='Finding you…';$('#exScan').disabled=true;
  navigator.geolocation.getCurrentPosition(pos=>{$('#exScan').disabled=false;exPos={la:pos.coords.latitude,lo:pos.coords.longitude,acc:pos.coords.accuracy||999};
   m.textContent=exPos.acc>250?`Your location is only accurate to about ${fmtM(exPos.acc)}. Step outside or wait a moment, then check again.`:`Found you (accurate to about ${fmtM(exPos.acc)}). Here's what's closest.`;renderNear()},
- err=>{$('#exScan').disabled=false;m.textContent=err.code===1?'Location is turned off for this page. Allow location in your browser settings, then try again. (It can\u2019t work inside the Claude preview; open the app\u2019s own website.)':'Couldn\u2019t get your location. Check that location is on and try again.'},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
+ err=>{$('#exScan').disabled=false;m.textContent=err.code===1?'Location is turned off for this page. Allow location in your browser settings, then try again. (If you opened LifeQuesting inside another app, open lifequesting.netlify.app in your browser instead.)':'Couldn\u2019t get your location. Check that location is on and try again.'},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
 $('#exNear').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b||!exPos)return;const p=PLACES.find(x=>x.id===b.dataset.col);if(!p)return;
  if(dist(exPos.la,exPos.lo,p.la,p.lo)>p.r+Math.min(exPos.acc,100)){toast('Get a little closer first');return}
  S.explore=S.explore||{};if(S.explore[p.id])return;S.explore[p.id]=today();
