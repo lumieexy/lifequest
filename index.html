@@ -179,6 +179,53 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  .hero .stats>*{font-size:13px;padding:4px 8px;min-height:0}
  .foldbar button{background:color-mix(in srgb,var(--onbg) 14%,transparent);color:var(--onbg);min-height:34px;padding:4px 12px;font-size:13px}
 }
+
+/* ---------- game feel ---------- */
+.fxf{position:fixed;z-index:60;pointer-events:none;font-weight:900;font-size:20px;color:#ffc83d;white-space:nowrap;text-shadow:0 2px 0 #14213d,0 0 8px rgba(0,0,0,.35);animation:fxUp 1.1s ease-out forwards}
+.fxf.c{color:#fff3c4}
+@keyframes fxUp{0%{transform:translate(-50%,0) scale(.5);opacity:0}15%{transform:translate(-50%,-10px) scale(1.2);opacity:1}100%{transform:translate(-50%,-80px) scale(1);opacity:0}}
+.fxp{position:fixed;z-index:59;width:9px;height:9px;pointer-events:none;border-radius:2px;animation:fxPop .8s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes fxPop{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+.bump{animation:bump .4s ease-out}
+@keyframes bump{40%{transform:scale(1.3)}}
+.shake{animation:shake .45s}
+@keyframes shake{15%,55%{transform:translateX(-7px) rotate(-1deg)}35%,75%{transform:translateX(7px) rotate(1deg)}}
+.flash{animation:flash .45s}
+@keyframes flash{30%{filter:brightness(1.8) saturate(1.4)}}
+button.chip{border:0;cursor:pointer;font:inherit;color:inherit;min-height:0}
+#hChest{background:var(--coin);color:var(--coinInk);animation:chipGlow 1.6s ease-in-out infinite}
+@keyframes chipGlow{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--coin) 45%,transparent)}}
+.banner .card{text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#2f6bff,#14213d);color:#fff;border:0}
+.banner .bT{font-size:clamp(20px,6vw,28px);color:#ffc83d;margin:6px 0 0;text-shadow:0 3px 0 #0b1530}
+.banner .bN{font-size:84px;font-weight:900;line-height:1;margin:8px 0;color:#fff;text-shadow:0 5px 0 #ffc83d,0 9px 0 #0b1530;animation:bPop .6s cubic-bezier(.3,1.6,.5,1)}
+.banner .bE{font-size:64px;line-height:1;margin:8px 0;animation:bPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bPop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.banner ul{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:6px}
+.banner li{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;font-weight:700}
+.banner .btn{background:#ffc83d;color:#14213d}
+.chestBtn{all:unset;display:block;margin:6px auto 2px;cursor:pointer;width:170px;max-width:60vw;filter:drop-shadow(0 8px 0 rgba(0,0,0,.18))}
+.chestBtn:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:12px}
+.chestBtn svg{width:100%;height:auto;display:block;animation:chIdle 1.8s ease-in-out infinite}
+@keyframes chIdle{50%{transform:translateY(-6px)}}
+.chestBtn.opening svg{animation:chOpen .7s ease-in}
+@keyframes chOpen{0%,100%{transform:rotate(0)}15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-10deg)}60%{transform:rotate(10deg) scale(1.08)}80%{transform:scale(1.2)}}
+.rar{display:inline-block;font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px;color:#fff;letter-spacing:.4px}
+.loot{display:grid;gap:8px;margin:10px 0 0}
+.loot>div{display:flex;gap:10px;align-items:center;text-align:left;background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:700;animation:bPop .4s ease-out backwards}
+.loot>div:nth-child(2){animation-delay:.12s}.loot>div:nth-child(3){animation-delay:.24s}
+.loot .big{font-size:28px;line-height:1}
+.loot small{display:block;font-weight:600;color:var(--muted)}
+.pips{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}
+.pips i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;background:var(--soft);color:var(--muted)}
+.pips i.on{background:var(--coin);color:var(--coinInk)}.pips i.now{outline:3px solid var(--accent)}
+.tut{border:3px solid var(--coin)!important;position:relative}
+.tut .tutHd{display:flex;align-items:center;gap:10px}
+.tut .tutHd .big{font-size:34px;line-height:1}
+.tut .steps{display:flex;gap:6px;margin:10px 0 0}
+.tut .steps i{flex:1;height:8px;border-radius:99px;background:var(--soft)}
+.tut .steps i.on{background:var(--coin)}
+.tutGlow{box-shadow:0 0 0 4px var(--coin)!important;animation:chipGlow 1.4s ease-in-out infinite;border-radius:var(--radius)}
+@media(prefers-reduced-motion:reduce){.fxf,.fxp,.bump,.shake,.flash,#hChest,.banner .bN,.banner .bE,.chestBtn svg,.chestBtn.opening svg,.loot>div,.tutGlow{animation:none!important}}
 </style>
 </head>
 <body>
@@ -187,7 +234,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <img src="favicon.png" alt="" width="26" height="26" style="image-rendering:pixelated;border-radius:6px;flex:none"><span class="brand hd" id="appTitle">LifeQuesting</span>
   <span class="chip" title="Level">LV <span id="hLvl">1</span></span>
   <span class="chip" title="Day streak">🔥 <span id="hStreak">0</span></span>
-  <span class="chip" title="Coins">🪙 <span id="hCoins">0</span></span>
+  <span class="chip" title="Coins">🪙 <span id="hCoins">0</span></span><button type="button" class="chip" id="hChest" hidden aria-label="Open loot chests">🎁 <span id="hChestN">0</span></button>
   <span id="hBoost"></span>
   <button class="chip" id="acctBtn" style="border:0;min-height:36px;cursor:pointer;color:inherit" aria-label="Account">👤 <span id="acctName">Sign in</span></button>
  </div>
@@ -221,7 +268,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  <button id="mInst" hidden><span aria-hidden="true">📲</span>Install app</button>
 </div></div>
 <main class="wrap">
-<section data-view="today"><div class="grid" id="todayGrid">
+<section data-view="today"><div class="card tut" id="tutCard" hidden aria-live="polite"></div><div class="grid" id="todayGrid">
  <div class="card" data-card="hero">
   <div class="hero">
    <div class="avatar" id="avatar" aria-hidden="true"></div>
@@ -441,6 +488,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  <div class="card">
   <h2 class="hd">Save &amp; profile</h2>
   <div class="row"><div><label for="pName">Hero name</label><input id="pName"></div><button class="btn fit" id="pSave">Save name</button></div>
+  <div class="row" style="margin-top:12px;gap:8px"><button class="btn ghost fit" id="fxSnd" aria-pressed="true">🔊 Sounds on</button><button class="btn ghost fit" id="fxVib" aria-pressed="true">📳 Vibration on</button></div>
   <div class="row" style="margin-top:12px"><button class="btn" id="instBtn" hidden>📲 Install LifeQuesting app</button></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" id="pExport">Copy save code</button></div>
   <div class="row" style="margin-top:8px"><div><label for="pImport">Load a save code</label><input id="pImport" placeholder="Paste a save code"></div><button class="btn ghost fit" id="pLoad">Load</button></div>
@@ -500,6 +548,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
    <li>Tap <b>Add</b>. LifeQuesting opens full-screen like a normal app.</li>
   </ol>
+ </div></div>
+<div class="modal banner" id="banBox" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="banT">
+  <p class="hd bT" id="banT"></p><div id="banBig"></div><p id="banSub" style="margin:0;opacity:.9"></p><ul id="banList"></ul>
+  <button class="btn" id="banGo" style="width:100%">Awesome!</button>
+ </div></div>
+<div class="modal" id="chestBox" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="chT" style="text-align:center">
+  <div class="row" style="align-items:center;flex-wrap:nowrap"><h2 class="hd" id="chT" style="flex:1;margin:0;text-align:left">Loot chest</h2><button class="x" id="chClose" aria-label="Close">✕</button></div>
+  <div id="chPips"></div>
+  <p class="sub" id="chSub" style="margin:6px 0 0"></p>
+  <button type="button" class="chestBtn" id="chOpen"></button>
+  <div id="chRes" aria-live="polite"></div>
+  <button class="btn" id="chNext" hidden style="width:100%;margin-top:12px"></button>
  </div></div>
 <div class="modal" id="onboard" hidden>
  <div class="card" role="dialog" aria-labelledby="obT" aria-modal="true">
@@ -667,7 +727,7 @@ let cfCb=null;function ask(msg,cb){$('#cfMsg').textContent=msg;cfCb=cb;$('#confi
 $('#cfNo').onclick=()=>{$('#confirmBox').hidden=true;cfCb=null};
 $('#cfYes').onclick=()=>{$('#confirmBox').hidden=true;const f=cfCb;cfCb=null;f&&f()};
 
-function gain(xp,rk,coins){const b=levelOf(S.xp).lvl;coins=coins??Math.round(xp/2);if(boostOn())xp*=2;if(magnetOn())coins*=2;S.xp=Math.max(0,S.xp+xp);if(xp>0){rollWeek();S.wk.x+=xp}if(rk)S.stats[rk]=Math.max(0,(S.stats[rk]||0)+Math.round(xp/10));S.coins=Math.max(0,S.coins+coins);const a=levelOf(S.xp).lvl;if(a>b){S.coins+=50;const got=grantLevels();setTimeout(()=>toast(`LEVEL UP! Level ${a}. Unlocked: ${got.length?got.join(', '):'+50 🪙'}`),400)}checkBadges()}
+function gain(xp,rk,coins){const b=levelOf(S.xp).lvl;coins=coins??Math.round(xp/2);if(boostOn())xp*=2;if(magnetOn())coins*=2;S.xp=Math.max(0,S.xp+xp);if(xp>0){rollWeek();S.wk.x+=xp}if(rk)S.stats[rk]=Math.max(0,(S.stats[rk]||0)+Math.round(xp/10));S.coins=Math.max(0,S.coins+coins);const a=levelOf(S.xp).lvl;if(a>b){const fresh=a>(S.topLvl||0);if(fresh)S.coins+=50;const got=grantLevels();if(fresh){S.topLvl=a;addChest(rollRarity('level'));setTimeout(()=>fxLevel(a,got),400)}}if(xp>0)fxGain(xp,coins);checkBadges()}
 function checkBadges(){BADGES.forEach(([id,,n,,t])=>{if(!S.badges.includes(id)&&t(S)){S.badges.push(id);setTimeout(()=>toast(`Achievement unlocked: ${n}`),900)}})}
 function dayCounts(d){if(S.shielded&&S.shielded[d])return true;const ids=S.done[d]||[];return S.quests.length&&ids.filter(id=>S.quests.some(q=>q.id===id)).length>=Math.ceil(S.quests.length/2)}
 function recalcStreak(){let n=0;const d=new Date();if(!dayCounts(today()))d.setDate(d.getDate()-1);while(dayCounts(iso(d))){n++;d.setDate(d.getDate()-1)}S.streak=n;S.best=Math.max(S.best,n)}
@@ -697,7 +757,8 @@ const ITEMNAME={hair:'hair',outfit:'outfit',acc:'accessory',pet:'pet',aura:'aura
 const PU={boost:['⚡','XP Boost','Double XP for 24 hours'],magnet:['🧲','Coin Magnet','Double coins for 24 hours'],shield:['🛡️','Streak Shield','Saves your streak if you miss a day (used automatically)']};
 function puFor(l){if(l<2)return null;return['shield','boost','magnet'][(l-2)%3]}
 function unlockedAt(l){const out=[];Object.entries(ITEMS).forEach(([k,list])=>list.forEach(([id,n,lv])=>{if(lv===l)out.push([k,id,n])}));return out}
-function isUnlocked(k,id){if(S&&S.creator&&isAdm)return true;const it=ITEMS[k].find(x=>x[0]===id);return !it||it[2]<=levelOf(S?S.xp:0).lvl}
+function own(k,id){return !!(S&&S.owned&&S.owned[k]&&S.owned[k].includes(id))}
+function isUnlocked(k,id){if(S&&S.creator&&isAdm)return true;if(own(k,id))return true;const it=ITEMS[k].find(x=>x[0]===id);return !it||it[2]<=levelOf(S?S.xp:0).lvl}
 function grantLevels(){const lvl=levelOf(S.xp).lvl;S.inv=S.inv||{boost:0,magnet:0,shield:0};let from=(S.grantedLvl||1)+1;const msgs=[];
  for(let l=from;l<=lvl;l++){const p=puFor(l);if(p){S.inv[p]=(S.inv[p]||0)+1;msgs.push(PU[p][1])}unlockedAt(l).forEach(([,,n])=>msgs.push(n))}
  if(lvl>(S.grantedLvl||1))S.grantedLvl=lvl;return msgs}
@@ -758,7 +819,7 @@ function hoursLeft(ts,h){return Math.max(0,Math.ceil((ts+h*36e5-Date.now())/36e5
 
 /* ---------- render ---------- */
 function topRealm(){let best=null,v=0;S.realms.forEach(k=>{if((S.stats[k]||0)>v){v=S.stats[k]||0;best=k}});return best}
-function renderHud(){const L=levelOf(S.xp);$('#hLvl').textContent=L.lvl;$('#hStreak').textContent=S.streak;$('#hCoins').textContent=S.coins;$('#sCoins').textContent=S.coins;
+function renderHud(){const L=levelOf(S.xp);renderChestChip();renderTut();$('#hLvl').textContent=L.lvl;$('#hStreak').textContent=S.streak;$('#hCoins').textContent=S.coins;$('#sCoins').textContent=S.coins;
  $('#heroName').textContent=S.name||'Hero';const tr=topRealm();$('#heroTitle').textContent=tr?`${realm(tr)[1]} ${realm(tr)[2]}`:'Adventurer';$('#heroLvl').textContent=L.lvl;$('#heroXp').textContent=`${L.into} / ${L.need} XP`;
  $('#xpBar').style.width=(L.into/L.need*100)+'%';$('#xpBarWrap').setAttribute('aria-valuenow',Math.round(L.into/L.need*100));
  $('#statBox').innerHTML=S.realms.map(k=>`<div class="stat"><span>${esc(realm(k)[1])} ${esc(realm(k)[0])}</span><b>${S.stats[k]||0}</b></div>`).join('');
@@ -785,8 +846,8 @@ $('#questList').addEventListener('click',e=>{const b=e.target.closest('[data-q]'
   const room=Math.max(0,LIMITS.questXpDay-used('questXp'));const xp=Math.min(q.xp+bonus,room);
   if(q.goal&&amt){const g=S.goals.find(x=>x.id===q.goal&&!x.won&&x.type==='total');if(g){g.cur+=amt;checkGoals()}}
   S.done[d].push(q.id);S.totalQuests++;use('questXp',xp);S.doneXp[d][q.id]={xp,bonus:Math.min(bonus,xp),amt};
-  if(xp>0)gain(xp,q.realm);toast(xp?`Quest complete! +${xp} XP${bonus&&xp>q.xp?` (incl. +${xp-q.xp} bonus)`:''}`:'Quest complete! You\u2019ve hit today\u2019s quest XP limit, so no XP for this one.');
-  if(S.quests.every(x=>S.done[d].includes(x.id))&&S.lastFull!==d){S.lastFull=d;S.perfect++;gain(50,null,25);setTimeout(()=>toast('PERFECT DAY! Bonus +50 XP +25 🪙'),1200)}}
+  if(xp>0)gain(xp,q.realm);toast(xp?`Quest complete! +${xp} XP${bonus&&xp>q.xp?` (incl. +${xp-q.xp} bonus)`:''}`:'Quest complete! You\u2019ve hit today\u2019s quest XP limit, so no XP for this one.');fxQuest(q);
+  if(S.quests.every(x=>S.done[d].includes(x.id))&&S.lastFull!==d){S.lastFull=d;S.perfect++;gain(50,null,25);addChest(rollRarity('perfect'));setTimeout(()=>toast('PERFECT DAY! Bonus +50 XP +25 🪙'),1200)}}
  else{const got=S.doneXp[d][q.id]||{xp:q.xp};if(q.goal&&got.amt){const g=S.goals.find(x=>x.id===q.goal&&!x.won);if(g)g.cur-=got.amt}S.done[d].splice(i,1);S.totalQuests=Math.max(0,S.totalQuests-1);use('questXp',-got.xp);delete S.doneXp[d][q.id];if(got.xp)gain(-got.xp,q.realm,-Math.round(got.xp/2))}
  recalcStreak();save();renderAll()});
 $('#qAdd').onclick=()=>{const t=$('#qT').value.trim();if(!t){$('#qT').focus();return}if(S.quests.length>=15){toast('You can have up to 15 daily quests. Remove one first.');return}const rk=$('#qS').value;
@@ -862,9 +923,9 @@ function renderGoals(){if(!$('#gDue').min)$('#gDue').min=addDays(today(),1);rend
 function logProgress(id,raw){const g=S.goals.find(x=>x.id===id),v=parseFloat(raw);if(!g||isNaN(v)){toast('Enter a number first');return}
  const before=goalPct(g);g.cur=g.type==='total'?g.cur+v:v;const after=goalPct(g);S.logs++;
  const key='goal:'+g.id,room=Math.max(0,LIMITS.goalXpDay-used(key));let xp=after>before?Math.max(5,Math.min(80,Math.round((after-before)*2))):(used(key+':small')<3?5:0);if(!(after>before)&&xp)use(key+':small');xp=Math.min(xp,room);if(xp){use(key,xp);gain(xp,g.realm)}
- toast(after>before?`Hit! ${g.t} lost ${Math.round(after-before)}% HP${xp?` +${xp} XP`:' (daily XP limit for this goal reached)'}`:`Progress logged${xp?` +${xp} XP`:''}`)
+ if(after>before)fxHit();toast(after>before?`Hit! ${g.t} lost ${Math.round(after-before)}% HP${xp?` +${xp} XP`:' (daily XP limit for this goal reached)'}`:`Progress logged${xp?` +${xp} XP`:''}`)
  checkGoals();save();renderAll()}
-function checkGoals(){S.goals.forEach(g=>{if(!g.won&&goalPct(g)>=100){g.won=true;gain(200,g.realm,100);setTimeout(()=>toast(`BOSS DEFEATED: ${g.t}! +200 XP +100 🪙`),600)}});checkBadges()}
+function checkGoals(){S.goals.forEach(g=>{if(!g.won&&goalPct(g)>=100){g.won=true;gain(200,g.realm,100);addChest(rollRarity('boss'));setTimeout(()=>fxBoss(g),600)}});checkBadges()}
 $('#tmplBox').addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b)return;const [n,rk,ty,st,tg,u,loot]=TEMPLATES[+b.dataset.tp];
  if(!S.realms.includes(rk)){S.realms.push(rk);save();renderAll()}
  $('#gT').value=n.replace(/^\S+\s/,'');$('#gRealm').value=rk;$('#gType').value=ty;$('#gUnit').value=u;$('#gLoot').value=loot;
@@ -939,7 +1000,7 @@ $('#puBox').addEventListener('click',e=>{const b=e.target.closest('[data-pu]');i
 function renderStyle(){const st=S.style;$('#themePick').innerHTML=themeButtons(st.theme);
  $('#cBg').value=st.bg;$('#cAcc').value=st.acc;$('#cMode').value=st.mode;$('#fBody').value=st.font;$('#fHead').value=st.head;$('#lCols').value=st.cols;$('#lCorner').value=String(st.corner);$('#lDense').value=st.dense;
  if(document.activeElement!==$('#lTitle'))$('#lTitle').value=st.title;
- const a=st.av,lv=(S.creator&&isAdm)?999:levelOf(S.xp).lvl,AVF={hair:'hair',outfit:'outfit',acc:'acc',pet:'pet',aura:'aura',bgk:'bgk'};$$('[data-item]').forEach(sel=>{const k=sel.dataset.item;sel.innerHTML=ITEMS[k].map(([id,n,l])=>`<option value="${id}"${l>lv?' disabled':''}${a[k]===id?' selected':''}>${esc(n)}${l>lv?` 🔒 Lv ${l}`:''}</option>`).join('')});
+ const a=st.av,lv=(S.creator&&isAdm)?999:levelOf(S.xp).lvl,AVF={hair:'hair',outfit:'outfit',acc:'acc',pet:'pet',aura:'aura',bgk:'bgk'};$$('[data-item]').forEach(sel=>{const k=sel.dataset.item;sel.innerHTML=ITEMS[k].map(([id,n,l])=>`<option value="${id}"${l>lv&&!own(k,id)?' disabled':''}${a[k]===id?' selected':''}>${esc(n)}${l>lv?(own(k,id)?' ✨ from chest':` 🔒 Lv ${l}`):''}</option>`).join('')});
  $('#aSkin').value=a.skin;$('#aHairC').value=a.hairC;$('#aShirt').value=a.shirt;$('#aAccC').value=a.accC;
  const nx=Object.values(ITEMS).flat().filter(x=>x[2]>lv).sort((x,y)=>x[2]-y[2])[0];$('#lockNote').textContent=nx?`🔒 Next unlock at level ${nx[2]}: ${nx[1]}. Level up to unlock more.`:'You\u2019ve unlocked every item!';
  $('#orderList').innerHTML=st.order.map((k,i)=>`<li><input type="checkbox" id="sh_${k}" data-show="${k}" ${st.hide.includes(k)?'':'checked'} style="width:22px;min-height:22px"><span><label for="sh_${k}" style="display:inline;font-size:15px">${esc(CARDS[k])}</label></span><button class="btn ghost sm fit" data-up="${i}" aria-label="Move ${esc(CARDS[k])} up" ${i===0?'disabled style="opacity:.4"':''}>↑</button><button class="btn ghost sm fit" data-dn="${i}" aria-label="Move ${esc(CARDS[k])} down" ${i===st.order.length-1?'disabled style="opacity:.4"':''}>↓</button></li>`).join('');
@@ -1220,11 +1281,106 @@ $('#obRealms').addEventListener('click',e=>{const b=e.target.closest('[data-or]'
 $('#obThemes').addEventListener('click',e=>{const b=e.target.closest('[data-theme-k]');if(!b)return;obT=b.dataset.themeK;$$('#obThemes [data-theme-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));applyStyle(themeStyle(obT))});
 $('#obGo').onclick=()=>{if(!obR.size){toast('Pick at least one area');return}setTimeout(()=>{if(me&&!myProf)afterAuth()},0);S=blank();S.name=$('#obName').value.trim()||'Hero';S.realms=Object.keys(REALMS).filter(k=>obR.has(k));
  S.quests=S.realms.flatMap(k=>(PACK[k]||[]).map(([icon,t,xp])=>({id:uid(),icon,t,realm:k,xp}))).slice(0,9);S.style=themeStyle(obT);
- save();$('#onboard').hidden=true;applyStyle();renderAll();toast(`Welcome, ${S.name}! Your first quests are ready.`)};
+ save();$('#onboard').hidden=true;applyStyle();renderAll();S.tut=1;S.login={last:today(),day:1};save();renderTut();toast(`Welcome, ${S.name}! Your adventure begins.`)};
 
 $('#wDate').value=today();
 applyStyle();
-if(S){S.inv=S.inv||{boost:0,magnet:0,shield:0};S.shielded=S.shielded||{};const g=grantLevels();useShieldIfNeeded();recalcStreak();save();renderAll();if(g.length)setTimeout(()=>toast(`Level rewards added: ${g.slice(0,4).join(', ')}${g.length>4?'…':''}`),600)}else showOnboard();
+
+/* ---------- game feel: sounds, vibration, effects ---------- */
+const SFXN=['quest','levelup','chest','rare','hit','zap','fail'],SFX={};
+function sndOn(){return !S||!S.fx||S.fx.snd!==false}
+function vibOn(){return !S||!S.fx||S.fx.vib!==false}
+function sfx(n){if(!sndOn())return;try{let a=SFX[n];if(!a){a=SFX[n]=new Audio('sfx/'+n+'.mp3');a.preload='auto'}const c=a.paused?a:a.cloneNode();c.volume=.55;c.currentTime=0;const p=c.play();if(p)p.catch(()=>{})}catch(_){}}
+function buzz(p){if(!vibOn())return;try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let lastTap={x:innerWidth/2,y:innerHeight/2,t:0};
+document.addEventListener('pointerdown',e=>{lastTap={x:e.clientX,y:e.clientY,t:Date.now()}},{capture:true,passive:true});
+function tapPos(){if(Date.now()-lastTap.t<2500)return lastTap;const r=$('#hLvl').getBoundingClientRect();return{x:r.left+r.width/2,y:r.bottom+30}}
+function floatTxt(txt,x,y,cls){if(RM.matches)return;const f=document.createElement('div');f.className='fxf'+(cls?' '+cls:'');f.textContent=txt;f.style.left=x+'px';f.style.top=(y-14)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1200)}
+function burst(x,y,n=16,cols=['#ffc83d','#2f6bff','#ff6b9a','#3ddc84','#fff']){if(RM.matches)return;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='fxp';const a=Math.random()*Math.PI*2,d=40+Math.random()*90;p.style.left=x+'px';p.style.top=y+'px';p.style.background=cols[i%cols.length];p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d-30+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),900)}}
+function bumpEl(el,cls='bump'){if(!el||RM.matches)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),500)}
+function fxGain(xp,coins){const p=tapPos();floatTxt(`+${xp} XP`,p.x,p.y);if(coins>0)setTimeout(()=>floatTxt(`+${coins} 🪙`,p.x+30,p.y+18,'c'),180);setTimeout(()=>{bumpEl($('#hLvl').parentElement);bumpEl($('#hCoins').parentElement)},350)}
+function fxQuest(q){sfx('quest');buzz(30);const p=tapPos();burst(p.x,p.y,14);
+ if(S.tut===1){S.tut=2;S.chests=S.chests||[];S.chests.unshift({r:'rare',src:'tutorial'});setTimeout(()=>{toast('🎁 You found your first loot chest!');bumpEl($('#hChest'))},1000);return}
+ if(used('chestDrop')<3&&Math.random()<.25){use('chestDrop');const r=rollRarity('quest');if(addChest(r))setTimeout(()=>{sfx('chest');toast(`🎁 You found a ${RAR[r][0]} chest!`);bumpEl($('#hChest'))},1100)}}
+function fxHit(){sfx('hit');buzz(45);setTimeout(()=>{$$('.boss').forEach(b=>{bumpEl(b,'shake');bumpEl(b,'flash')});const p=tapPos();burst(p.x,p.y,10,['#ff4d4d','#ffc83d','#fff'])},40)}
+/* banners (level up, boss defeated, streak lost) */
+const banQ=[];let banOn=false;
+function banner(o){banQ.push(o);if(!banOn)nextBanner()}
+function nextBanner(){const o=banQ.shift();if(!o){banOn=false;return}banOn=true;$('#banT').textContent=o.t;$('#banBig').innerHTML=o.n!=null?`<div class="bN">${esc(String(o.n))}</div>`:`<div class="bE" aria-hidden="true">${o.e||'🏆'}</div>`;
+ $('#banSub').textContent=o.sub||'';$('#banList').innerHTML=(o.list||[]).map(x=>`<li>${esc(x)}</li>`).join('');$('#banGo').textContent=o.btn||'Awesome!';$('#banBox').hidden=false;$('#banGo').focus();
+ if(o.snd)sfx(o.snd);if(o.vib)buzz(o.vib);if(o.confetti!==false)setTimeout(()=>{const r=$('#banBox .card').getBoundingClientRect();burst(r.left+r.width/2,r.top+90,34);setTimeout(()=>burst(r.left+r.width*.25,r.top+60,18),250);setTimeout(()=>burst(r.left+r.width*.75,r.top+60,18),450)},120)}
+$('#banGo').onclick=()=>{$('#banBox').hidden=true;setTimeout(nextBanner,250)};
+function fxLevel(lvl,got){banner({t:'LEVEL UP!',n:lvl,sub:'You reached a new level. Rewards:',list:[...(got||[]),'+50 🪙','🎁 Loot chest'],snd:'levelup',vib:[60,40,140]})}
+function fxBoss(g){sfx('zap');banner({t:'BOSS DEFEATED!',e:'💀',sub:g.t,list:['+200 XP','+100 🪙','🎁 Boss chest',...(g.loot?['Your loot: '+g.loot]:[])],snd:'levelup',vib:[80,50,80,50,200]})}
+/* ---------- loot chests ---------- */
+const RAR={common:['Common','#7d8aa3',['#6b4423','#8a5a2b','#b07a45']],rare:['Rare','#2f6bff',['#173a9c','#1f4fd1','#4d82ff']],epic:['Epic','#9b4dff',['#4a1a9c','#6c2bd9','#9b5cff']],legendary:['Legendary','#e09b00',['#8a5a00','#c98a00','#ffc83d']]};
+const RORD=['common','rare','epic','legendary'];
+function rollRarity(src){const T={quest:[70,24,5,1],level:[50,38,10,2],perfect:[0,70,25,5],boss:[0,0,80,20],daily:[100,0,0,0]}[src]||[70,24,5,1];let r=Math.random()*100;for(let i=0;i<4;i++){if((r-=T[i])<0)return RORD[i]}return'common'}
+function addChest(r,src){S.chests=S.chests||[];if(S.chests.length>=20)return false;S.chests.push({r,src:src||''});return true}
+const rnd1=a=>a[Math.floor(Math.random()*a.length)];
+function lockedItems(){const lv=levelOf(S.xp).lvl,out=[];Object.entries(ITEMS).forEach(([k,l])=>l.forEach(([id,n,ll])=>{if(ll>lv&&!own(k,id))out.push([k,id,n,ll])}));return out}
+function giveItem(best){const L=lockedItems();if(!L.length)return null;let it;if(best){L.sort((a,b)=>b[3]-a[3]);it=rnd1(L.slice(0,3))}else{L.sort((a,b)=>a[3]-b[3]);it=rnd1(L.slice(0,6))}S.owned=S.owned||{};(S.owned[it[0]]=S.owned[it[0]]||[]).push(it[1]);return it}
+function rollReward(c){const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),o={coins:0,pu:null,item:null};
+ if(c.src==='tutorial'){S.owned=S.owned||{};S.owned.pet=S.owned.pet||[];if(!S.owned.pet.includes('cat'))S.owned.pet.push('cat');o.item=['pet','cat','Cat',7];o.coins=30;S.tutItem=['pet','cat']}
+ else if(c.r==='common')o.coins=R(10,25);
+ else if(c.r==='rare'){o.coins=R(30,60);if(Math.random()<.5)o.pu=rnd1(Object.keys(PU))}
+ else if(c.r==='epic'){o.coins=R(80,150);o.pu=rnd1(Object.keys(PU));if(Math.random()<.5)o.item=giveItem(false)}
+ else{o.coins=R(150,250);o.pu=rnd1(Object.keys(PU));o.item=giveItem(true);if(!o.item)o.coins+=150}
+ S.coins+=o.coins;if(o.pu){S.inv=S.inv||{};S.inv[o.pu]=(S.inv[o.pu]||0)+1}return o}
+function chestSVG(r){const C=RAR[r][2],K={B:'#14213d',L:C[2],D:C[1],S:C[0],G:'#ffc83d',Y:'#fff3c4',k:'#14213d'};
+ const G=['...BBBBBBBBBB...','..BLLLLLLLLLLB..','.BLLYLLLLLLLLLB.','BLLLLLLGGLLLLLLB','BSSSSSSGGSSSSSSB','BBBBBBBGGBBBBBBB','BDDDDDDGGDDDDDDB','BDDDDDGkkGDDDDDB','BDDDDDGkkGDDDDDB','BDDDDDDGGDDDDDDB','BSDDDDDDDDDDDDSB','BSSSSSSSSSSSSSSB','.BBBBBBBBBBBBBB.'];
+ let o='';G.forEach((row,y)=>[...row].forEach((c,x)=>{if(K[c])o+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${K[c]}"/>`}));
+ return`<svg viewBox="0 0 16 13" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
+function renderChestChip(){const n=(S&&S.chests||[]).length;$('#hChest').hidden=!n;$('#hChestN').textContent=n;$('#hChest').setAttribute('aria-label',`Open loot chests (${n})`)}
+let chDaily=0;
+function openChests(daily){if(!S.chests||!S.chests.length){toast('No chests right now. Complete quests to find more!');return}chDaily=daily||0;showChest()}
+function showChest(){const c=S.chests[0],[rn,col]=RAR[c.r];$('#chT').textContent=chDaily?`Daily chest`:c.src==='tutorial'?'Your first chest!':'Loot chest';
+ $('#chPips').innerHTML=chDaily?`<div class="pips" aria-label="Day ${chDaily} of 7">${[1,2,3,4,5,6,7].map(d=>`<i class="${d<=chDaily?'on':''}${d===chDaily?' now':''}">${d===7?'⭐':d}</i>`).join('')}</div><p class="note" style="margin:0">Day ${chDaily} of 7. Come back every day. Day 7 is an Epic chest!</p>`:'';
+ $('#chSub').innerHTML=`<span class="rar" style="background:${col}">${rn}</span>${S.chests.length>1?` · ${S.chests.length-1} more after this`:''}`;
+ $('#chOpen').innerHTML=chestSVG(c.r);$('#chOpen').className='chestBtn';$('#chOpen').setAttribute('aria-label',`Open ${rn} chest`);$('#chOpen').disabled=false;
+ $('#chRes').innerHTML='<p class="note">Tap the chest to open it</p>';$('#chNext').hidden=true;$('#chestBox').hidden=false;$('#chOpen').focus()}
+$('#chOpen').onclick=()=>{const b=$('#chOpen');if(b.disabled)return;b.disabled=true;sfx('chest');buzz([20,30,20,30,20]);b.classList.add('opening');
+ setTimeout(()=>{const c=S.chests.shift(),o=rollReward(c),[rn,col]=RAR[c.r],r=b.getBoundingClientRect();
+  b.innerHTML=`<div style="font-size:84px;line-height:1.4" aria-hidden="true">${c.r==='legendary'?'🌟':c.r==='epic'?'💎':c.r==='rare'?'✨':'🪙'}</div>`;b.classList.remove('opening');
+  burst(r.left+r.width/2,r.top+r.height/2,c.r==='common'?14:30,c.r==='common'?['#ffc83d','#fff3c4','#b07a45']:[col,'#ffc83d','#fff','#ff6b9a']);
+  if(c.r!=='common'){setTimeout(()=>sfx('rare'),250);buzz([40,40,90])}
+  const rows=[];rows.push(`<div><span class="big" aria-hidden="true">🪙</span><span>+${o.coins} coins</span></div>`);
+  if(o.pu){const[e,n,d]=PU[o.pu];rows.push(`<div><span class="big" aria-hidden="true">${e}</span><span>${esc(n)} power-up<small>${esc(d)}</small></span></div>`)}
+  if(o.item)rows.push(`<div><span class="big" aria-hidden="true">🔓</span><span>${esc(o.item[2])} ${ITEMNAME[o.item[0]]}<small>Early unlock! Normally level ${o.item[3]}. Equip it in Customise.</small></span></div>`);
+  $('#chRes').innerHTML=`<p style="margin:4px 0 0;font-weight:900;color:${col}">${rn} loot!</p><div class="loot">${rows.join('')}</div>`;
+  if(c.src==='tutorial')S.tut=3;
+  const left=S.chests.length;$('#chNext').hidden=false;$('#chNext').textContent=left?`Open next chest (${left} left)`:c.src==='tutorial'?'Next: equip it!':'Done';
+  checkBadges();save();renderAll();bumpEl($('#hCoins').parentElement);$('#chNext').focus()},700)};
+$('#chNext').onclick=()=>{if(S.chests&&S.chests.length){chDaily=0;showChest()}else $('#chestBox').hidden=true};
+$('#chClose').onclick=()=>{$('#chestBox').hidden=true};
+$('#hChest').onclick=()=>openChests();
+/* ---------- daily chest + streak lost ---------- */
+function gameStart(prev){S.topLvl=Math.max(S.topLvl||0,levelOf(S.xp).lvl);
+ if(prev>=3&&S.streak===0)banner({t:'Streak lost',e:'💔',sub:`Your ${prev}-day streak ended. Finish half of today's quests to start a new one. Tip: Streak Shields save your streak automatically.`,btn:'Start a new streak',snd:'fail',confetti:false});
+ if(S.tut&&S.tut<4){renderTut();return}
+ S.login=S.login||{last:'',day:0};const t=today();if(S.login.last===t)return;
+ const y=new Date();y.setDate(y.getDate()-1);S.login.day=S.login.last===iso(y)?S.login.day%7+1:1;S.login.last=t;
+ S.chests=S.chests||[];S.chests.unshift({r:['common','common','rare','common','rare','rare','epic'][S.login.day-1],src:'daily'});save();renderAll();
+ setTimeout(()=>{if($('#banBox').hidden&&$('#onboard').hidden)openChests(S.login.day);else{const w=setInterval(()=>{if($('#banBox').hidden){clearInterval(w);openChests(S.login.day)}},500)}},700)}
+/* ---------- tutorial ---------- */
+function renderTut(){const c=$('#tutCard');if(!S||!S.tut||S.tut>=4){c.hidden=true;$$('.tutGlow').forEach(x=>x.classList.remove('tutGlow'));return}c.hidden=false;
+ const st=S.tut,steps=`<div class="steps" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>`;
+ const T={1:['🗡️','Tutorial quest 1 of 3','Complete your first quest: tap any quest in Daily quests below. Real-life actions earn XP and coins.',''],
+  2:['🎁','Tutorial quest 2 of 3','You found a loot chest! Open it to see what’s inside.','<button class="btn fit" id="tutChest">Open chest</button>'],
+  3:['🎨','Tutorial quest 3 of 3','You unlocked a new pet early! Put it on your hero.','<button class="btn fit" id="tutEquip">Equip my pet</button>']}[st];
+ c.innerHTML=`<div class="tutHd"><span class="big" aria-hidden="true">${T[0]}</span><div style="flex:1"><h2 class="hd" style="margin:0;font-size:15px">${T[1]}</h2><p style="margin:4px 0 0">${T[2]}</p></div></div>${steps}<div class="row" style="margin-top:10px;gap:8px;align-items:center">${T[3]}<button class="btn ghost fit" id="tutSkip" style="margin-left:auto">Skip tutorial</button></div>`;
+ $$('.tutGlow').forEach(x=>x.classList.remove('tutGlow'));const tgt=st===1?document.querySelector('[data-card="quests"]'):st===2?$('#hChest'):null;if(tgt)tgt.classList.add('tutGlow');
+ const tc=$('#tutChest');if(tc)tc.onclick=()=>openChests();
+ const te=$('#tutEquip');if(te)te.onclick=()=>{const[k,id]=S.tutItem||['pet','cat'];S.style.av[k]=id;tutDone();save();applyStyle();renderAll();setTimeout(()=>{const h=document.querySelector('.hero');if(h){h.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'});bumpEl(h)}},300)};
+ $('#tutSkip').onclick=()=>{S.tut=4;S.login={last:today(),day:1};save();renderAll();toast('Tutorial skipped. Tap 🎁 when you find chests!')}}
+function tutDone(){S.tut=4;S.login={last:today(),day:1};const need=xpForLevel(2)-S.xp;if(need>0)gain(need,null,20);toast('Tutorial complete! Welcome to LifeQuesting 🎉')}
+/* settings */
+function renderFx(){const s=sndOn(),v=vibOn();$('#fxSnd').textContent=s?'🔊 Sounds on':'🔇 Sounds off';$('#fxSnd').setAttribute('aria-pressed',s);$('#fxVib').textContent=v?'📳 Vibration on':'📴 Vibration off';$('#fxVib').setAttribute('aria-pressed',v)}
+$('#fxSnd').onclick=()=>{S.fx=S.fx||{};S.fx.snd=!sndOn();save();renderFx();if(sndOn())sfx('quest')};
+$('#fxVib').onclick=()=>{S.fx=S.fx||{};S.fx.vib=!vibOn();save();renderFx();buzz(40)};
+renderFx();
+if(S){S.inv=S.inv||{boost:0,magnet:0,shield:0};S.shielded=S.shielded||{};const g=grantLevels();useShieldIfNeeded();const prevStreak=S.streak;recalcStreak();save();renderAll();gameStart(prevStreak);if(g.length)setTimeout(()=>toast(`Level rewards added: ${g.slice(0,4).join(', ')}${g.length>4?'…':''}`),600)}else showOnboard();
 show(location.hash.slice(1)||'today');
 
 /* admin creator tools */
