@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>LifeQuesting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800;900&family=Inter:wght@400;600;800&family=Patrick+Hand&family=Fredoka:wght@400;600;700&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful game, encouraging, never shaming; works for any person and any goal
    IDEA: a handheld RPG save file whose skin the player chooses — your life is the character sheet
@@ -226,6 +226,29 @@ button.chip{border:0;cursor:pointer;font:inherit;color:inherit;min-height:0}
 .tut .steps i.on{background:var(--coin)}
 .tutGlow{box-shadow:0 0 0 4px var(--coin)!important;animation:chipGlow 1.4s ease-in-out infinite;border-radius:var(--radius)}
 @media(prefers-reduced-motion:reduce){.fxf,.fxp,.bump,.shake,.flash,#hChest,.banner .bN,.banner .bE,.chestBtn svg,.chestBtn.opening svg,.loot>div,.tutGlow{animation:none!important}}
+/* ===== Studio pass: title screen and onboarding ===== */
+#onboard{background:var(--bg);place-items:center}
+#onboard:not(.go)>.card,#onboard.go>.ttl{display:none}
+.ttl{width:min(620px,100%);color:var(--onbg);text-align:center;display:grid;justify-items:center;gap:20px;padding:24px 0}
+.ttlLogo{width:min(420px,86%);height:auto;image-rendering:pixelated}
+.ttl h1{margin:8px 0 0;font:900 clamp(34px,6vw,52px)/1.05 var(--body);letter-spacing:-.02em;text-wrap:balance}
+.ttl p{margin:0;max-width:46ch;font-size:18px;opacity:.92}
+.ttlQ{list-style:none;margin:8px 0 4px;padding:0;width:min(420px,100%);display:grid;gap:8px}
+.ttlQ li{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel);color:var(--ink);border-radius:12px;padding:12px 16px;font-weight:700;text-align:left;box-shadow:0 4px 0 rgb(0 0 0/.18)}
+.ttlQ b{font-family:var(--head);font-size:11px;color:var(--coinInk);background:var(--coin);padding:6px 8px;border-radius:6px;white-space:nowrap}
+.ttlGo{background:var(--coin);color:#14213d;font-size:15px;padding:18px 34px;border-radius:12px;box-shadow:0 6px 0 #b8860b;margin-top:8px}
+.ttlGo:active{transform:translateY(4px);box-shadow:0 2px 0 #b8860b}
+.ttlIn{background:none;color:var(--onbg);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+@media (prefers-reduced-motion:no-preference){.ttlGo{animation:blink 1.6s steps(2,jump-none) infinite}@keyframes blink{50%{box-shadow:0 6px 0 #b8860b,0 0 0 6px rgb(255 197 61/.35)}}}
+.pick.cls{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pick.cls small{display:block;font-weight:600;font-size:12px;line-height:1.3;opacity:.75;text-align:center;margin-top:2px}
+/* pixel world behind every screen: clouds, stars and hills tinted from the player's theme */
+body::before,body::after,#onboard::before,#onboard::after{content:"";position:fixed;left:0;right:0;pointer-events:none;z-index:-1}
+body::before,#onboard::before{top:0;bottom:0;background:color-mix(in srgb,var(--onbg) 16%,transparent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' shape-rendering='crispEdges'%3E%3Crect x='24' y='30' width='18' height='6'/%3E%3Crect x='42' y='24' width='18' height='12'/%3E%3Crect x='18' y='36' width='54' height='12'/%3E%3Crect x='150' y='96' width='12' height='6'/%3E%3Crect x='144' y='102' width='36' height='8'/%3E%3Crect x='110' y='20' width='4' height='4'/%3E%3Crect x='200' y='40' width='4' height='4'/%3E%3Crect x='70' y='122' width='4' height='4'/%3E%3Crect x='222' y='140' width='4' height='4'/%3E%3C/svg%3E") 0 0/240px 160px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' shape-rendering='crispEdges'%3E%3Crect x='24' y='30' width='18' height='6'/%3E%3Crect x='42' y='24' width='18' height='12'/%3E%3Crect x='18' y='36' width='54' height='12'/%3E%3Crect x='150' y='96' width='12' height='6'/%3E%3Crect x='144' y='102' width='36' height='8'/%3E%3Crect x='110' y='20' width='4' height='4'/%3E%3Crect x='200' y='40' width='4' height='4'/%3E%3Crect x='70' y='122' width='4' height='4'/%3E%3Crect x='222' y='140' width='4' height='4'/%3E%3C/svg%3E") 0 0/240px 160px}
+body::after,#onboard::after{bottom:0;height:60px;background:color-mix(in srgb,var(--bg) 72%,#000);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' shape-rendering='crispEdges'%3E%3Cpath d='M0 60V36h24v-8h24v-8h24v8h24v8h24v8h24v-12h24v-8h24v8h24v12h24V60z'/%3E%3C/svg%3E") repeat-x 0 100%/240px 60px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' shape-rendering='crispEdges'%3E%3Cpath d='M0 60V36h24v-8h24v-8h24v8h24v8h24v8h24v-12h24v-8h24v8h24v12h24V60z'/%3E%3C/svg%3E") repeat-x 0 100%/240px 60px}
+#onboard{isolation:isolate}
+#onboard::before,#onboard::after{position:absolute}
+@media (prefers-reduced-motion:no-preference){body::before,#onboard::before{animation:drift 90s linear infinite}@keyframes drift{to{-webkit-mask-position:240px 0;mask-position:240px 0}}.ttlLogo{animation:bob 2.4s steps(2,jump-none) infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
 </style>
 </head>
 <body>
@@ -466,6 +489,11 @@ button.chip{border:0;cursor:pointer;font:inherit;color:inherit;min-height:0}
 
 <section data-view="hero" hidden><div class="grid">
  <div class="card">
+  <h2 class="hd">Class</h2>
+  <p class="sub">Your class gives a bonus on the quests it suits. You can change it any time.</p>
+  <div class="pick cls" id="clsPick"></div>
+ </div>
+ <div class="card">
   <h2 class="hd">Power-ups</h2>
   <p class="sub">You earn a power-up every time you level up. Use them when you need a push.</p>
   <div id="puBox"></div>
@@ -562,12 +590,26 @@ button.chip{border:0;cursor:pointer;font:inherit;color:inherit;min-height:0}
   <button class="btn" id="chNext" hidden style="width:100%;margin-top:12px"></button>
  </div></div>
 <div class="modal" id="onboard" hidden>
+ <section class="ttl" aria-labelledby="ttlH">
+  <img class="ttlLogo" src="brand/lifequesting-logo-white.svg" width="940" height="200" alt="LifeQuesting">
+  <h1 id="ttlH">Turn your goals into quests.</h1>
+  <p>Finish real workouts, savings and study to earn XP and coins, beat bosses for your big goals, and grow a pixel hero along the way.</p>
+  <ul class="ttlQ" aria-label="Example quests">
+   <li><span>Workout for 30 minutes</span><b>+50 XP</b></li>
+   <li><span>Walk 8,000 steps</span><b>+30 XP</b></li>
+   <li><span>Drink 8 glasses of water</span><b>+20 XP</b></li>
+  </ul>
+  <button type="button" class="ttlGo hd" id="obStart">Press start</button>
+  <button type="button" class="ttlIn" data-open-acct>Already playing? Sign in</button>
+ </section>
  <div class="card" role="dialog" aria-labelledby="obT" aria-modal="true">
   <h2 class="hd" id="obT">Create your hero</h2>
   <p class="sub">Your real-life goals power a game character. You can change everything later in Customise.</p>
   <label for="obName">Hero name</label><input id="obName" placeholder="Your hero's name">
   <p class="lab" style="margin-top:12px">What do you want to level up?</p>
   <div class="pick" id="obRealms"></div>
+  <p class="lab" style="margin-top:12px">Choose your class</p>
+  <div class="pick cls" id="obClass"></div>
   <p class="lab" style="margin-top:12px">Pick a theme</p>
   <div class="pick" id="obThemes"></div>
   <button class="btn" id="obGo" style="width:100%;margin-top:14px">Start adventure</button>
@@ -668,7 +710,11 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const fmtD=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short'});
 const num=v=>Math.round(v*100)/100;
 
-const REALMS={fitness:['Fitness','💪','Athlete'],health:['Health','❤️','Healer'],money:['Money','💰','Tycoon'],study:['Study','📚','Scholar'],career:['Career','💼','Captain'],mind:['Mind','🧠','Sage'],social:['Social','🤝','Bard'],home:['Home','🏠','Keeper']};
+const CLASSES={warrior:['Warrior','⚔️','+20% XP on Fitness and Health quests',{xp:1.2,realms:['fitness','health']}],mage:['Mage','🔮','+20% XP on Study and Mind quests',{xp:1.2,realms:['study','mind']}],bard:['Bard','🎵','+20% XP on Social and Home quests',{xp:1.2,realms:['social','home']}],merchant:['Merchant','🪙','+20% coins on everything you earn',{coins:1.2}],ranger:['Ranger','🏹','+10% XP on everything you earn',{xp:1.1}]};
+function classMult(cls,rk){const c=CLASSES[cls];if(!c)return{x:1,c:1};const p=c[3];return{x:p.xp&&(!p.realms||p.realms.includes(rk))?p.xp:1,c:p.coins||1}}
+const scale=(n,m)=>Math.sign(n)*Math.round(Math.abs(n)*m); // symmetric, so undoing a quest removes exactly what it gave
+console.assert(scale(13,1.2)===16&&scale(-13,1.2)===-16&&classMult('warrior','fitness').x===1.2&&classMult('warrior','money').x===1&&classMult('merchant','money').c===1.2&&classMult(undefined,'fitness').x===1,'class bonus maths');
+REALMS={fitness:['Fitness','💪','Athlete'],health:['Health','❤️','Healer'],money:['Money','💰','Tycoon'],study:['Study','📚','Scholar'],career:['Career','💼','Captain'],mind:['Mind','🧠','Sage'],social:['Social','🤝','Bard'],home:['Home','🏠','Keeper']};
 const PACK={fitness:[['🏋️','Workout for 30 minutes',50],['👟','Walk 8,000 steps',30]],
  health:[['💧','Drink 8 glasses of water',20],['😴','Sleep 7+ hours',20],['🥗','Eat a home-cooked meal',20]],
  money:[['🧾','Track today\u2019s spending',20],['🚫','No impulse buys today',30]],
@@ -684,6 +730,7 @@ const TEMPLATES=[
  ['💳 Pay off $500 debt','money','down',500,0,'$',''],['📨 Send 30 applications','career','total',0,30,'apps','']];
 const THEMES={sky:['Sky','#2f6bff','#2f6bff'],sakura:['Sakura','#ff8fb8','#d63f78'],lavender:['Lavender','#a78bfa','#7c4ddb'],ocean:['Ocean','#0e7490','#0891b2'],forest:['Forest','#2f7a4f','#16a34a'],sunset:['Sunset','#ff7a45','#e8541f'],midnight:['Midnight','#111827','#6d8dff'],mono:['Mono','#e5e7eb','#111827'],gold:['Gold','#1f1a10','#d4a017'],cherry:['Cherry','#b91c3c','#e11d48']};
 const DARKT=['midnight','gold'];
+const FONTURL={inter:'Inter:wght@400;600;800',fredoka:'Fredoka:wght@400;600;700',hand:'Patrick+Hand',serif:'Playfair+Display:wght@600;800'};
 const FONTS={nunito:'Nunito,system-ui,sans-serif',inter:'Inter,system-ui,sans-serif',fredoka:'Fredoka,system-ui,sans-serif',hand:'"Patrick Hand",cursive',serif:'"Playfair Display",Georgia,serif'};
 const CARDS={hero:'Hero & stats',quests:'Daily quests',coach:'AI quest coach',log:'Log progress',bosses:'Active bosses'};
 const BADGES=[
@@ -727,7 +774,7 @@ let cfCb=null;function ask(msg,cb){$('#cfMsg').textContent=msg;cfCb=cb;$('#confi
 $('#cfNo').onclick=()=>{$('#confirmBox').hidden=true;cfCb=null};
 $('#cfYes').onclick=()=>{$('#confirmBox').hidden=true;const f=cfCb;cfCb=null;f&&f()};
 
-function gain(xp,rk,coins){const b=levelOf(S.xp).lvl;coins=coins??Math.round(xp/2);if(boostOn())xp*=2;if(magnetOn())coins*=2;S.xp=Math.max(0,S.xp+xp);if(xp>0){rollWeek();S.wk.x+=xp}if(rk)S.stats[rk]=Math.max(0,(S.stats[rk]||0)+Math.round(xp/10));S.coins=Math.max(0,S.coins+coins);const a=levelOf(S.xp).lvl;if(a>b){const fresh=a>(S.topLvl||0);if(fresh)S.coins+=50;const got=grantLevels();if(fresh){S.topLvl=a;addChest(rollRarity('level'));setTimeout(()=>fxLevel(a,got),400)}}if(xp>0)fxGain(xp,coins);checkBadges()}
+function gain(xp,rk,coins){const b=levelOf(S.xp).lvl;coins=coins??Math.round(xp/2);const cm=classMult(S.cls,rk);xp=scale(xp,cm.x);coins=scale(coins,cm.c);if(boostOn())xp*=2;if(magnetOn())coins*=2;S.xp=Math.max(0,S.xp+xp);if(xp>0){rollWeek();S.wk.x+=xp}if(rk)S.stats[rk]=Math.max(0,(S.stats[rk]||0)+Math.round(xp/10));S.coins=Math.max(0,S.coins+coins);const a=levelOf(S.xp).lvl;if(a>b){const fresh=a>(S.topLvl||0);if(fresh)S.coins+=50;const got=grantLevels();if(fresh){S.topLvl=a;addChest(rollRarity('level'));setTimeout(()=>fxLevel(a,got),400)}}if(xp>0)fxGain(xp,coins);checkBadges()}
 function checkBadges(){BADGES.forEach(([id,,n,,t])=>{if(!S.badges.includes(id)&&t(S)){S.badges.push(id);setTimeout(()=>toast(`Achievement unlocked: ${n}`),900)}})}
 function dayCounts(d){if(S.shielded&&S.shielded[d])return true;const ids=S.done[d]||[];return S.quests.length&&ids.filter(id=>S.quests.some(q=>q.id===id)).length>=Math.ceil(S.quests.length/2)}
 function recalcStreak(){let n=0;const d=new Date();if(!dayCounts(today()))d.setDate(d.getDate()-1);while(dayCounts(iso(d))){n++;d.setDate(d.getDate()-1)}S.streak=n;S.best=Math.max(S.best,n)}
@@ -736,7 +783,7 @@ function recalcStreak(){let n=0;const d=new Date();if(!dayCounts(today()))d.setD
 function lum(hex){const m=/^#?([\da-f]{6})$/i.exec(hex||'');if(!m)return 0;const v=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]}
 function applyStyle(st){st=st||(S?S.style:defStyle());const r=document.documentElement.style;
  r.setProperty('--bg',st.bg);r.setProperty('--accent',st.acc);r.setProperty('--onbg',lum(st.bg)>.4?'#14213d':'#ffffff');r.setProperty('--onaccent',lum(st.acc)>.4?'#14213d':'#ffffff');
- r.setProperty('--body',FONTS[st.font]||FONTS.nunito);r.setProperty('--head',st.head==='pixel'?'"Press Start 2P",monospace':(FONTS[st.font]||FONTS.nunito));r.setProperty('--headSize',st.head==='pixel'?'13px':'21px');
+ r.setProperty('--body',FONTS[st.font]||FONTS.nunito);if(FONTURL[st.font]&&!document.getElementById('f-'+st.font)){const l=document.createElement('link');l.id='f-'+st.font;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FONTURL[st.font]+'&display=swap';document.head.append(l)}r.setProperty('--head',st.head==='pixel'?'"Press Start 2P",monospace':(FONTS[st.font]||FONTS.nunito));r.setProperty('--headSize',st.head==='pixel'?'13px':'21px');
  r.setProperty('--radius',st.corner+'px');r.setProperty('--pad',st.dense==='compact'?'12px':'18px');r.setProperty('--gap',st.dense==='compact'?'10px':'16px');
  if(st.mode==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',st.mode);
  document.body.classList.toggle('one',st.cols==='one');document.body.classList.toggle('compact',st.dense==='compact');
@@ -820,7 +867,7 @@ function hoursLeft(ts,h){return Math.max(0,Math.ceil((ts+h*36e5-Date.now())/36e5
 /* ---------- render ---------- */
 function topRealm(){let best=null,v=0;S.realms.forEach(k=>{if((S.stats[k]||0)>v){v=S.stats[k]||0;best=k}});return best}
 function renderHud(){const L=levelOf(S.xp);renderChestChip();renderTut();$('#hLvl').textContent=L.lvl;$('#hStreak').textContent=S.streak;$('#hCoins').textContent=S.coins;$('#sCoins').textContent=S.coins;
- $('#heroName').textContent=S.name||'Hero';const tr=topRealm();$('#heroTitle').textContent=tr?`${realm(tr)[1]} ${realm(tr)[2]}`:'Adventurer';$('#heroLvl').textContent=L.lvl;$('#heroXp').textContent=`${L.into} / ${L.need} XP`;
+ $('#heroName').textContent=S.name||'Hero';const tr=topRealm();$('#heroTitle').textContent=CLASSES[S.cls]?`${CLASSES[S.cls][1]} ${CLASSES[S.cls][0]}`:tr?`${realm(tr)[1]} ${realm(tr)[2]}`:'Adventurer';$('#heroLvl').textContent=L.lvl;$('#heroXp').textContent=`${L.into} / ${L.need} XP`;
  $('#xpBar').style.width=(L.into/L.need*100)+'%';$('#xpBarWrap').setAttribute('aria-valuenow',Math.round(L.into/L.need*100));
  $('#statBox').innerHTML=S.realms.map(k=>`<div class="stat"><span>${esc(realm(k)[1])} ${esc(realm(k)[0])}</span><b>${S.stats[k]||0}</b></div>`).join('');
  $('#avatar').innerHTML=avatarSVG(S.style.av,L.lvl,88);$('#avPrev').innerHTML=avatarSVG(S.style.av,L.lvl,116);$('#avatar').style.background=$('#avPrev').style.background=avBg(S.style.av.bgk);
@@ -1163,7 +1210,7 @@ $('#admFbK').addEventListener('click',e=>{const b=e.target.closest('[data-afk]')
 
 $('#meCopy').onclick=async()=>{if(!myProf)return;try{await navigator.clipboard.writeText(myProf.friend_code);toast('Friend code copied')}catch(_){toast('Your friend code is '+myProf.friend_code)}};
 
-function heroCard(){const L=levelOf(S.xp).lvl,tr=topRealm();return{name:S.name||'Hero',lvl:L,streak:S.streak,av:S.style.av,title:tr?realm(tr)[2]:'Adventurer',lw:S.lw||null}}
+function heroCard(){const L=levelOf(S.xp).lvl,tr=topRealm();return{name:S.name||'Hero',lvl:L,streak:S.streak,av:S.style.av,title:CLASSES[S.cls]?CLASSES[S.cls][0]:tr?realm(tr)[2]:'Adventurer',lw:S.lw||null}}
 function scheduleSync(){if(!me||!myProf)return;clearTimeout(syncT);syncT=setTimeout(syncNow,2500)}
 async function syncNow(){if(!me||!myProf||!S)return;rollWeek();await sb.from('profiles').update({hero:heroCard(),week_start:S.wk.s,week_xp:S.wk.x,updated_at:new Date().toISOString()}).eq('id',me.id)}
 function subscribe(){chan=sb.channel('lq-'+me.id)
@@ -1270,16 +1317,21 @@ $$('main section[data-view]').forEach(sec=>{const v=sec.dataset.view;let n=0;
  bar.addEventListener('click',e=>{const t=e.target.closest('[data-fa]');if(!t)return;sec.querySelectorAll('.card[data-fk]').forEach(c=>setFold(c,t.dataset.fa==='1'));saveUI();if(t.dataset.fa==='0')requestAnimationFrame(drawWeight)});sec.prepend(bar)});
 
 
-function renderAll(){if(!S)return;renderExplore();renderHud();renderPower();renderQuests();renderGoals();renderWorkouts();renderShop();renderBadges();renderStyle();drawWeight()}
+const classButtons=sel=>Object.entries(CLASSES).map(([k,[n,e,perk]])=>`<button type="button" data-cls="${k}" aria-pressed="${k===sel}"><span class="big">${e}</span>${n}<small>${perk}</small></button>`).join('');
+function renderClass(){$('#clsPick').innerHTML=classButtons(S.cls)}
+$('#clsPick').addEventListener('click',e=>{const b=e.target.closest('[data-cls]');if(!b)return;S.cls=b.dataset.cls;save();renderAll();toast(`You are now a ${CLASSES[S.cls][0]}: ${CLASSES[S.cls][2]}`)});
+function renderAll(){if(!S)return;renderClass();renderExplore();renderHud();renderPower();renderQuests();renderGoals();renderWorkouts();renderShop();renderBadges();renderStyle();drawWeight()}
 
 /* onboarding */
-let obR=new Set(['fitness','health','study','money']),obT='sky';
+let obR=new Set(['fitness','health','study','money']),obT='sky',obC='ranger';
 function showOnboard(){$('#obRealms').innerHTML=Object.entries(REALMS).map(([k,[n,e]])=>`<button type="button" data-or="${k}" aria-pressed="${obR.has(k)}"><span class="big">${e}</span>${n}</button>`).join('');
- $('#obThemes').innerHTML=themeButtons(obT);$('#onboard').hidden=false;$('#obName').focus()}
+ $('#obThemes').innerHTML=themeButtons(obT);$('#obClass').innerHTML=classButtons(obC);$('#onboard').classList.remove('go');$('#onboard').hidden=false;$('#obStart').focus()}
+$('#obClass').addEventListener('click',e=>{const b=e.target.closest('[data-cls]');if(!b)return;obC=b.dataset.cls;$('#obClass').innerHTML=classButtons(obC)});
+$('#obStart').addEventListener('click',()=>{$('#onboard').classList.add('go');$('#obName').focus()});
 function themeStyle(k){const st=defStyle();st.theme=k;st.bg=THEMES[k][1];st.acc=THEMES[k][2];st.av.shirt=THEMES[k][2];if(DARKT.includes(k))st.mode='dark';return st}
 $('#obRealms').addEventListener('click',e=>{const b=e.target.closest('[data-or]');if(!b)return;const k=b.dataset.or;obR.has(k)?obR.delete(k):obR.add(k);b.setAttribute('aria-pressed',obR.has(k))});
 $('#obThemes').addEventListener('click',e=>{const b=e.target.closest('[data-theme-k]');if(!b)return;obT=b.dataset.themeK;$$('#obThemes [data-theme-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));applyStyle(themeStyle(obT))});
-$('#obGo').onclick=()=>{if(!obR.size){toast('Pick at least one area');return}setTimeout(()=>{if(me&&!myProf)afterAuth()},0);S=blank();S.name=$('#obName').value.trim()||'Hero';S.realms=Object.keys(REALMS).filter(k=>obR.has(k));
+$('#obGo').onclick=()=>{if(!obR.size){toast('Pick at least one area');return}setTimeout(()=>{if(me&&!myProf)afterAuth()},0);S=blank();S.name=$('#obName').value.trim()||'Hero';S.cls=obC;S.realms=Object.keys(REALMS).filter(k=>obR.has(k));
  S.quests=S.realms.flatMap(k=>(PACK[k]||[]).map(([icon,t,xp])=>({id:uid(),icon,t,realm:k,xp}))).slice(0,9);S.style=themeStyle(obT);
  save();$('#onboard').hidden=true;applyStyle();renderAll();S.tut=1;S.login={last:today(),day:1};save();renderTut();toast(`Welcome, ${S.name}! Your adventure begins.`)};
 
