@@ -91,8 +91,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge .e{font-size:30px}.badge b{display:block;font-size:14px}.badge small{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14213d;color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:40;box-shadow:0 6px 0 rgba(0,0,0,.3);max-width:92vw;text-align:center;animation:pop .25s ease-out}
 @keyframes pop{0%{transform:translateX(-50%) scale(.8);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
-.modal{position:fixed;inset:0;background:rgba(10,15,40,.6);display:grid;place-items:center;z-index:30;padding:16px;overflow:auto}
-.modal .card{width:min(560px,100%)}
+.modal{position:fixed;inset:0;background:rgba(10,15,40,.6);display:grid;place-items:start center;z-index:30;padding:16px;overflow:auto}
+.modal .card{width:min(560px,100%);margin-block:auto} /* auto margins centre it but never push the top off screen */
+.emo{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:8px;padding:6px;border:1px solid var(--line);border-radius:12px}.emo button{background:none;font-size:22px;min-height:40px;padding:0;color:inherit}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .pick button{background:var(--soft);padding:10px 6px;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px}
 .pick button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
@@ -112,16 +113,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .avwrap{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
 .near{display:flex;align-items:center;gap:12px;padding:10px;border-radius:calc(var(--radius) * .7);background:var(--soft);margin-bottom:8px}
 .near .ico{font-size:26px;flex:none}.near .t{flex:1;font-weight:800}.near small{display:block;color:var(--muted);font-weight:700}
-.lines{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}
+.lines{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}
 .lines button{flex:none;min-height:38px;padding:6px 12px;background:var(--soft);font-size:14px;border:2px solid transparent}
 .lines button[aria-pressed=true]{border-color:var(--accent)}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.wide{grid-column:1/-1} /* the long collection book gets its own row, so short cards don't leave a gap beside it */
 .book{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .slot{border:2px dashed var(--line);border-radius:calc(var(--radius) * .6);padding:8px 10px;font-size:14px;font-weight:800;opacity:.55}
 .slot small{display:block;font-weight:700;color:var(--muted);font-size:12px}
 .slot.got{opacity:1;border-style:solid;background:color-mix(in srgb,var(--slotc,var(--accent)) 14%,var(--panel));border-color:var(--slotc,var(--accent))}
 .lprog{display:flex;align-items:center;gap:10px;margin-bottom:10px}.lprog .bar{flex:1}
-.steps7{display:flex;align-items:end;gap:6px;height:110px;margin:6px 0 4px}
+.steps7{display:flex;align-items:end;gap:6px;height:110px;transition:height .3s}
+.steps7.none{height:34px}
+.steps7{margin:6px 0 4px}
 .steps7 div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:4px;font-size:12px;color:var(--muted);font-weight:700}
 .steps7 i{display:block;width:100%;max-width:34px;background:var(--accent);border-radius:6px 6px 2px 2px;min-height:2px}
 .lvrow{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -383,19 +387,19 @@ body::after,#onboard::after{bottom:0;height:60px;background:color-mix(in srgb,va
   <div id="exNear" style="margin-top:10px"></div>
  </div>
  <div class="card">
+  <h2 class="hd">Steps</h2>
+  <p class="sub">Type in today's steps from your phone or watch. Every 1,000 steps earns 10 XP, up to 150 XP a day.</p>
+  <div class="row"><div><label for="stN">Steps today</label><input id="stN" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 8500"></div><button class="btn fit" id="stAdd">Save steps</button></div>
+  <div class="steps7" id="steps7" aria-label="Steps in the last 7 days" role="img"></div>
+  <p class="note" id="stLine"></p>
+ </div>
+ <div class="card wide">
   <h2 class="hd">Collection book</h2>
   <p class="sub" id="bookLine"></p>
   <div class="lines" id="lineTabs" role="group" aria-label="Choose a line"></div>
   <div class="lprog"><div class="bar" role="progressbar" aria-label="Line progress" id="lineBarW"><i id="lineBar" style="width:0"></i></div><b id="lineCount" style="white-space:nowrap"></b></div>
   <div class="book" id="bookBox"></div>
   <p class="note">Station data © <a href="https://github.com/cheeaun/sgraildata" target="_blank" rel="noopener">SG Rail Data</a> contributors, ODbL. Landmark spots are approximate.</p>
- </div>
- <div class="card">
-  <h2 class="hd">Steps</h2>
-  <p class="sub">Type in today's steps from your phone or watch. Every 1,000 steps earns 10 XP, up to 150 XP a day.</p>
-  <div class="row"><div><label for="stN">Steps today</label><input id="stN" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 8500"></div><button class="btn fit" id="stAdd">Save steps</button></div>
-  <div class="steps7" id="steps7" aria-label="Steps in the last 7 days" role="img"></div>
-  <p class="note" id="stLine"></p>
  </div>
 </div></section>
 
@@ -555,7 +559,7 @@ body::after,#onboard::after{bottom:0;height:60px;background:color-mix(in srgb,va
     <div><label for="aHair">Hair</label><select id="aHair" data-item="hair"></select></div></div>
     <div class="row" style="margin-top:8px"><div><label for="aHairC">Hair colour</label><input type="color" id="aHairC"></div><div><label for="aOut">Outfit</label><select id="aOut" data-item="outfit"></select></div></div>
     <div class="row" style="margin-top:8px"><div><label for="aShirt">Outfit colour</label><input type="color" id="aShirt"></div><div><label for="aAcc">Accessory</label><select id="aAcc" data-item="acc"></select></div></div>
-    <div class="row" style="margin-top:8px"><div><label for="aAccC">Accessory colour</label><input type="color" id="aAccC"></div><div><label for="aPet">Pet</label><select id="aPet" data-item="pet"></select></div></div>
+    <div class="row" style="margin-top:8px"><div><label for="aAccC">Accessory colour</label><input type="color" id="aAccC"></div><div><label for="aPet">Pet</label><select id="aPet" data-item="pet"></select></div><div><label for="aPetC">Pet colour</label><input type="color" id="aPetC"></div></div>
     <div class="row" style="margin-top:8px"><div><label for="aAura">Aura</label><select id="aAura" data-item="aura"></select></div><div><label for="aBgk">Background</label><select id="aBgk" data-item="bgk"></select></div></div>
     <p class="note" id="lockNote"></p>
    </div>
@@ -581,8 +585,8 @@ body::after,#onboard::after{bottom:0;height:60px;background:color-mix(in srgb,va
   <p class="hd bT" id="banT"></p><div id="banBig"></div><p id="banSub" style="margin:0;opacity:.9"></p><ul id="banList"></ul>
   <button class="btn" id="banGo" style="width:100%">Awesome!</button>
  </div></div>
-<div class="modal" id="chestBox" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="chT" style="text-align:center">
-  <div class="row" style="align-items:center;flex-wrap:nowrap"><h2 class="hd" id="chT" style="flex:1;margin:0;text-align:left">Loot chest</h2><button class="x" id="chClose" aria-label="Close">✕</button></div>
+<div class="modal" id="chestBox" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="ctT" style="text-align:center">
+  <div class="row" style="align-items:center;flex-wrap:nowrap"><h2 class="hd" id="ctT" style="flex:1;margin:0;text-align:left">Loot chest</h2><button class="x" id="ctClose" aria-label="Close">✕</button></div>
   <div id="chPips"></div>
   <p class="sub" id="chSub" style="margin:6px 0 0"></p>
   <button type="button" class="chestBtn" id="chOpen"></button>
@@ -617,10 +621,11 @@ body::after,#onboard::after{bottom:0;height:60px;background:color-mix(in srgb,va
 </div>
 
 <div class="modal" id="chatBox" hidden>
- <div class="card" role="dialog" aria-modal="true" aria-labelledby="chT" style="display:flex;flex-direction:column;max-height:88vh">
+ <div class="card" role="dialog" aria-modal="true" aria-labelledby="chT" style="display:flex;flex-direction:column;max-height:88vh;max-height:88dvh;overflow:auto">
   <div class="row" style="align-items:center;flex-wrap:nowrap"><h2 class="hd" id="chT" style="flex:1;margin:0">Chat</h2><button class="x" id="chClose" aria-label="Close chat">✕</button></div>
-  <div id="chList" style="flex:1;overflow:auto;min-height:200px;max-height:50vh;margin:10px 0;display:flex;flex-direction:column;gap:6px" aria-live="polite"></div>
-  <div class="row" style="flex-wrap:nowrap"><input id="chIn" maxlength="500" placeholder="Message" aria-label="Message"><button class="btn fit" id="chSend">Send</button></div>
+  <div id="chList" style="flex:1;overflow:auto;min-height:120px;margin:10px 0;display:flex;flex-direction:column;gap:6px" aria-live="polite"></div>
+  <div class="row" style="flex-wrap:nowrap"><button class="btn ghost fit" id="chEmoBtn" aria-label="Emoji" aria-expanded="false" aria-controls="chEmo">😊</button><input id="chIn" maxlength="500" placeholder="Message" aria-label="Message"><button class="btn fit" id="chSend">Send</button></div>
+  <div class="emo" id="chEmo" hidden></div>
   <div class="row" style="margin-top:8px"><button class="btn ghost sm fit" id="chReport">Report</button><button class="btn ghost sm fit" id="chBlock">Block</button></div>
   <div id="rpBox" hidden style="margin-top:8px"><label for="rpWhy">What happened?</label><input id="rpWhy" maxlength="500" placeholder="e.g. rude messages"><div class="row" style="margin-top:6px"><button class="btn sm fit" id="rpGo" style="background:var(--hp);color:#fff">Send report</button></div></div>
  </div>
@@ -841,17 +846,25 @@ function avatarSVG(av,lvl,size){const s=av.skin,h=av.hairC,sh=av.shirt,ac=av.acc
   cape:`<rect x="4" y="8" width="8" height="5" fill="${sh}"/><rect x="7" y="8" width="2" height="1" fill="#ffc53d"/>`,
   robe:`<rect x="4" y="8" width="8" height="7" fill="${sh}"/><rect x="7" y="8" width="2" height="7" fill="${dk}"/><rect x="5" y="10" width="1" height="1" fill="#ffd84d"/><rect x="10" y="12" width="1" height="1" fill="#ffd84d"/>`};
  const legs=o==='robe'?'':`<rect x="5" y="13" width="2" height="2" fill="#2b2f3a"/><rect x="9" y="13" width="2" height="2" fill="#2b2f3a"/>`;
- const P={cat:`<rect x="13" y="13" width="3" height="2" fill="#9aa0a6"/><rect x="13" y="12" width="1" height="1" fill="#9aa0a6"/><rect x="15" y="12" width="1" height="1" fill="#9aa0a6"/><rect x="13.6" y="13.4" width=".5" height=".5" fill="#14213d"/><rect x="14.9" y="13.4" width=".5" height=".5" fill="#14213d"/>`,
-  dog:`<rect x="12.5" y="13" width="3.5" height="2" fill="#b57a45"/><rect x="12.5" y="12" width="1" height="1.5" fill="#7a4d26"/><rect x="13.5" y="13.4" width=".5" height=".5" fill="#14213d"/>`,
-  bunny:`<rect x="13" y="13" width="3" height="2" fill="#f4f4f4"/><rect x="13.5" y="11" width=".8" height="2" fill="#f4f4f4"/><rect x="14.8" y="11" width=".8" height="2" fill="#f4f4f4"/><rect x="13.8" y="13.5" width=".5" height=".5" fill="#ff6f91"/>`,
-  dragon:`<rect x="12.5" y="12.5" width="3" height="2.5" fill="#3fb950"/><rect x="11.5" y="12" width="1.5" height="1.5" fill="#2e8b3e"/><rect x="15.5" y="12" width=".5" height="1" fill="#ffc53d"/><rect x="13" y="13" width=".5" height=".5" fill="#14213d"/>`,
-  phoenix:`<rect x="13" y="12" width="2" height="2" fill="#ff7a1a"/><rect x="12" y="11.5" width="1" height="2" fill="#ffc53d"/><rect x="15" y="11.5" width="1" height="2" fill="#ffc53d"/><rect x="13.5" y="14" width="1" height="1" fill="#e8541f"/>`,none:''};
+ const P={[av.pet]:petSvg(av.pet,av.petC)};
  const AU={sparkle:`<rect x="1" y="2" width="1" height="1" fill="#ffe066"/><rect x="14" y="4" width="1" height="1" fill="#ffe066"/><rect x="2" y="10" width=".7" height=".7" fill="#fff"/><rect x="13.5" y="1" width=".7" height=".7" fill="#fff"/>`,
   fire:`<rect x="1" y="9" width="1" height="5" fill="#ff7a1a" opacity=".8"/><rect x="14" y="9" width="1" height="5" fill="#ff7a1a" opacity=".8"/><rect x="0.5" y="11" width="1" height="3" fill="#ffc53d"/><rect x="14.5" y="11" width="1" height="3" fill="#ffc53d"/>`,
   ice:`<rect x="1" y="3" width="1" height="1" fill="#bde8ff"/><rect x="14" y="7" width="1" height="1" fill="#bde8ff"/><rect x="1.5" y="12" width="1" height="1" fill="#e6f7ff"/><rect x="13" y="2" width="1" height="1" fill="#e6f7ff"/>`,
   rainbow:`<rect x="1" y="1" width="14" height="14" fill="none" stroke="#ff4d6d" stroke-width=".4"/><rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="#ffc53d" stroke-width=".4"/><rect x="2" y="2" width="12" height="12" fill="none" stroke="#3fb950" stroke-width=".4"/><rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke="#2f6bff" stroke-width=".4"/>`,none:''};
  const star=lvl>=10?'#ffc53d':lvl>=5?'#c0c7d6':null;
  return`<svg viewBox="0 -1 16 17" width="${size}" height="${size}" shape-rendering="crispEdges">${AU[av.aura]??''}${back}<rect x="5" y="3" width="6" height="5" fill="${s}"/>${H[av.hair]??H.short}<rect x="6" y="5" width="1" height="1" fill="#14213d"/><rect x="9" y="5" width="1" height="1" fill="#14213d"/><rect x="7" y="7" width="2" height="1" fill="#d9776a"/>${body[o]??body.tee}<rect x="2" y="8" width="2" height="4" fill="${s}"/><rect x="12" y="8" width="2" height="4" fill="${s}"/>${legs}${star&&o!=='armor'?`<rect x="7" y="9" width="2" height="2" fill="${star}" opacity=".9"/>`:''}${A[av.acc]??''}${P[av.pet]??''}</svg>`}
+
+// Pets: pixel maps on a half-pixel grid (m main, d shade, l light, e eye, w white, p pink, y gold, o flame), tinted with the chosen colour.
+const PETS={
+ cat:{c:'#9aa0a6',m:['..d...d...','.dmd.dmd..','.mpmmmpm..','.mmmmmmm..','.mewmmewm.','.mmmpmmm.d','..mmmmm..d','.mlllllm.d','.mlllllmmd','.mm.m.mm..']},
+ dog:{c:'#b57a45',m:['..mmmmm...','.mmmmmmm..','dmewmewmd.','dmmmmmmmd.','d.mmeem.d.','..mmpmm..m','.mlllllm.m','.mlllllmm.','.mm...mm..']},
+ bunny:{c:'#f4f4f4',m:['.mm..mm...','.mp..mp...','.mp..mp...','.mmmmmm...','mewmmewm..','mmmpmmmm..','.mmmmmm...','.mllllm.ww','.mllllmmww','.mm..mm...']},
+ dragon:{c:'#3fb950',m:['.....y.y..','.....mmmm.','.d..mewmm.','dld.mmmmmo','dlldmmmm..','.dmmlllm..','..mmlllm..','..mmmmmm..','..m..m.m..']},
+ phoenix:{c:'#ff7a1a',m:['....y.y...','.....yy...','....mmmm..','...mmewmy.','..lmmmmm..','.llmmmmm..','yolmmmm...','o..dmmd...','...y..y...']}};
+const mixC=(a,b,k)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(1+i,2),16)*(1-k)+parseInt(b.substr(1+i,2),16)*k).toString(16).padStart(2,'0')).join('');
+const okHex=c=>/^#[0-9a-f]{6}$/i.test(c||'');
+function petSvg(id,col){const p=PETS[id];if(!p)return'';const c=okHex(col)?col:p.c,K={m:c,d:mixC(c,'#14213d',.35),l:mixC(c,'#ffffff',.5),e:'#14213d',w:'#ffffff',p:'#ff8fab',y:'#ffc53d',o:'#ff5a1f'},y0=15-p.m.length*.5;let s='';
+ p.m.forEach((row,j)=>[...row].forEach((ch,i)=>{if(K[ch])s+=`<rect x="${11+i*.5}" y="${y0+j*.5}" width=".52" height=".52" fill="${K[ch]}"/>`}));return s}
 
 /* ---------- fair-play limits ---------- */
 const LIMITS={questXpDay:400,workoutsDay:5,goalXpDay:80,goalsDay:3,weighHours:12,bonusMax:.5};
@@ -1048,7 +1061,7 @@ function renderStyle(){const st=S.style;$('#themePick').innerHTML=themeButtons(s
  $('#cBg').value=st.bg;$('#cAcc').value=st.acc;$('#cMode').value=st.mode;$('#fBody').value=st.font;$('#fHead').value=st.head;$('#lCols').value=st.cols;$('#lCorner').value=String(st.corner);$('#lDense').value=st.dense;
  if(document.activeElement!==$('#lTitle'))$('#lTitle').value=st.title;
  const a=st.av,lv=(S.creator&&isAdm)?999:levelOf(S.xp).lvl,AVF={hair:'hair',outfit:'outfit',acc:'acc',pet:'pet',aura:'aura',bgk:'bgk'};$$('[data-item]').forEach(sel=>{const k=sel.dataset.item;sel.innerHTML=ITEMS[k].map(([id,n,l])=>`<option value="${id}"${l>lv&&!own(k,id)?' disabled':''}${a[k]===id?' selected':''}>${esc(n)}${l>lv?(own(k,id)?' ✨ from chest':` 🔒 Lv ${l}`):''}</option>`).join('')});
- $('#aSkin').value=a.skin;$('#aHairC').value=a.hairC;$('#aShirt').value=a.shirt;$('#aAccC').value=a.accC;
+ $('#aSkin').value=a.skin;$('#aHairC').value=a.hairC;$('#aShirt').value=a.shirt;$('#aAccC').value=a.accC;$('#aPetC').value=okHex(a.petC)?a.petC:(PETS[a.pet]||PETS.cat).c;$('#aPetC').disabled=!PETS[a.pet];
  const nx=Object.values(ITEMS).flat().filter(x=>x[2]>lv).sort((x,y)=>x[2]-y[2])[0];$('#lockNote').textContent=nx?`🔒 Next unlock at level ${nx[2]}: ${nx[1]}. Level up to unlock more.`:'You\u2019ve unlocked every item!';
  $('#orderList').innerHTML=st.order.map((k,i)=>`<li><input type="checkbox" id="sh_${k}" data-show="${k}" ${st.hide.includes(k)?'':'checked'} style="width:22px;min-height:22px"><span><label for="sh_${k}" style="display:inline;font-size:15px">${esc(CARDS[k])}</label></span><button class="btn ghost sm fit" data-up="${i}" aria-label="Move ${esc(CARDS[k])} up" ${i===0?'disabled style="opacity:.4"':''}>↑</button><button class="btn ghost sm fit" data-dn="${i}" aria-label="Move ${esc(CARDS[k])} down" ${i===st.order.length-1?'disabled style="opacity:.4"':''}>↓</button></li>`).join('');
  const all=Object.keys(REALMS).concat(Object.keys(S.custom));
@@ -1058,8 +1071,8 @@ $('#cBg').addEventListener('input',e=>setStyle({bg:e.target.value,theme:'custom'
 $('#cMode').onchange=e=>setStyle({mode:e.target.value});$('#fBody').onchange=e=>setStyle({font:e.target.value});$('#fHead').onchange=e=>setStyle({head:e.target.value});
 $('#lCols').onchange=e=>setStyle({cols:e.target.value});$('#lCorner').onchange=e=>setStyle({corner:+e.target.value});$('#lDense').onchange=e=>setStyle({dense:e.target.value});
 $('#lTitle').addEventListener('input',e=>setStyle({title:e.target.value.trim()||'LifeQuesting'}));
-const AVK={aSkin:'skin',aHair:'hair',aHairC:'hairC',aShirt:'shirt',aAcc:'acc',aAccC:'accC',aOut:'outfit',aPet:'pet',aAura:'aura',aBgk:'bgk'};
-Object.keys(AVK).forEach(id=>$('#'+id).addEventListener('input',e=>{const k=AVK[id];if(ITEMS[k]&&!isUnlocked(k,e.target.value)){toast('That item is still locked');renderStyle();return}S.style.av[k]=e.target.value;setStyle({})}));
+const AVK={aSkin:'skin',aHair:'hair',aHairC:'hairC',aShirt:'shirt',aAcc:'acc',aAccC:'accC',aOut:'outfit',aPet:'pet',aPetC:'petC',aAura:'aura',aBgk:'bgk'};
+Object.keys(AVK).forEach(id=>$('#'+id).addEventListener('input',e=>{const k=AVK[id];if(ITEMS[k]&&!isUnlocked(k,e.target.value)){toast('That item is still locked');renderStyle();return}S.style.av[k]=e.target.value;if(k==='pet')delete S.style.av.petC;setStyle({})})); // a new pet starts in its own colour
 $('#orderList').addEventListener('click',e=>{const u=e.target.closest('[data-up]'),d=e.target.closest('[data-dn]'),o=[...S.style.order];
  if(u){const i=+u.dataset.up;[o[i-1],o[i]]=[o[i],o[i-1]];setStyle({order:o})}if(d){const i=+d.dataset.dn;[o[i+1],o[i]]=[o[i],o[i+1]];setStyle({order:o})}});
 $('#orderList').addEventListener('change',e=>{const c=e.target.closest('[data-show]');if(!c)return;const h=S.style.hide.filter(k=>k!==c.dataset.show);if(!c.checked)h.push(c.dataset.show);setStyle({hide:h})});
@@ -1104,7 +1117,7 @@ $('#exNear').addEventListener('click',e=>{const b=e.target.closest('[data-col]')
 function renderSteps(){const st=S.steps||{},days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(iso(d))}
  const mx=Math.max(8000,...days.map(d=>st[d]||0));
  $('#steps7').innerHTML=days.map(d=>`<div><span>${st[d]?(st[d]/1000).toFixed(1)+'k':''}</span><i style="height:${(st[d]||0)/mx*80}%"></i><span>${esc(new Date(d).toLocaleDateString(undefined,{weekday:'narrow'}))}</span></div>`).join('');
- $('#steps7').setAttribute('aria-label','Steps in the last 7 days: '+days.map(d=>`${fmtD(d)} ${st[d]||0}`).join(', '));
+ $('#steps7').classList.toggle('none',!days.some(d=>st[d]));$('#steps7').setAttribute('aria-label','Steps in the last 7 days: '+days.map(d=>`${fmtD(d)} ${st[d]||0}`).join(', '));
  const tot=days.reduce((a,d)=>a+(st[d]||0),0);$('#stLine').textContent=tot?`${tot.toLocaleString()} steps this week · about ${Math.round(tot/7).toLocaleString()} a day.`:'No steps logged this week yet.';
  if(document.activeElement!==$('#stN'))$('#stN').value=st[today()]||''}
 $('#stAdd').onclick=()=>{const n=parseInt($('#stN').value);if(isNaN(n)||n<0||n>100000){toast('Enter your step count');return}
@@ -1278,12 +1291,18 @@ $('#duBox').addEventListener('click',async e=>{const a=e.target.closest('[data-d
 // chat
 async function openChat(id){chatWith=id;soc.unread[id]=0;$('#chT').textContent='@'+pname(id);$('#rpBox').hidden=true;$('#chatBox').hidden=false;$('#chList').innerHTML='<p class="note">Loading…</p>';renderSocial();
  const {data}=await sb.from('messages').select('*').or(`and(sender.eq.${me.id},recipient.eq.${id}),and(sender.eq.${id},recipient.eq.${me.id})`).order('created_at',{ascending:false}).limit(50);
- $('#chList').innerHTML='';(data||[]).reverse().forEach(addMsg);if(!data||!data.length)$('#chList').innerHTML='<p class="note">Say hi! 👋</p>';$('#chIn').focus()}
+ $('#chList').innerHTML='';(data||[]).reverse().forEach(addMsg);if(!data||!data.length)$('#chList').innerHTML='<p class="note">Say hi! 👋</p>';if(!matchMedia('(pointer:coarse)').matches)$('#chIn').focus()} // on phones the keyboard would cover the chat at once
 function addMsg(m){const box=$('#chList');if(box.querySelector('.note'))box.innerHTML='';const d=document.createElement('div');d.className='msg'+(m.sender===me.id?' mine':'');d.textContent=clean(m.body);const sm=document.createElement('small');sm.textContent=new Date(m.created_at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});d.appendChild(sm);box.appendChild(d);box.scrollTop=box.scrollHeight}
 function onMsg(m){if(chatWith===m.sender&&!$('#chatBox').hidden)addMsg(m);else{soc.unread[m.sender]=(soc.unread[m.sender]||0)+1;toast(`💬 New message from @${pname(m.sender)}`);renderSocial()}}
-async function sendMsg(){const t=$('#chIn').value.trim();if(!t||!chatWith)return;$('#chIn').value='';const {data,error}=await sb.from('messages').insert({sender:me.id,recipient:chatWith,body:clean(t).slice(0,500)}).select().single();if(error){toast('Message not sent: you can only message friends');return}addMsg(data)}
+async function sendMsg(){const t=$('#chIn').value.trim();if(!t||!chatWith)return;$('#chIn').value='';const {data,error}=await sb.from('messages').insert({sender:me.id,recipient:chatWith,body:[...clean(t)].slice(0,500).join('')}).select().single();if(error){toast('Message not sent: you can only message friends');return}addMsg(data)}
 $('#chSend').onclick=sendMsg;$('#chIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
-$('#chClose').onclick=()=>{$('#chatBox').hidden=true;chatWith=null};
+const closeChat=()=>{$('#chatBox').hidden=true;$('#chEmo').hidden=true;chatWith=null};
+$('#chClose').onclick=closeChat;
+$('#chatBox').addEventListener('click',e=>{if(e.target.id==='chatBox')closeChat()}); // tap outside the chat to close it
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#chatBox').hidden)closeChat()});
+$('#chEmo').innerHTML=[...'😀😂🥰😎🤩😭😅👍👏🙌💪🔥⭐🎉❤️💯🏆⚔️🛡️🐉🍀☕📚🏃'.matchAll(/\p{Extended_Pictographic}\uFE0F?/gu)].map(m=>`<button type="button" aria-label="${m[0]}">${m[0]}</button>`).join('');
+$('#chEmoBtn').onclick=()=>{const p=$('#chEmo');p.hidden=!p.hidden;$('#chEmoBtn').setAttribute('aria-expanded',String(!p.hidden))};
+$('#chEmo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=$('#chIn'),a=i.selectionStart??i.value.length,z=i.selectionEnd??a;i.value=(i.value.slice(0,a)+b.textContent+i.value.slice(z)).slice(0,500);const c=a+b.textContent.length;i.setSelectionRange(c,c)});
 $('#chReport').onclick=()=>{$('#rpBox').hidden=false;$('#rpWhy').focus()};
 $('#rpGo').onclick=async()=>{const why=$('#rpWhy').value.trim();if(!why){$('#rpWhy').focus();return}const {error}=await sb.from('reports').insert({reporter:me.id,reported:chatWith,reason:why});toast(error?'Report not sent':'Report sent. Thank you.');$('#rpBox').hidden=true;$('#rpWhy').value=''};
 $('#chBlock').onclick=()=>{const id=chatWith;ask(`Block @${pname(id)}? They won\u2019t be able to message you or send requests.`,async()=>{await sb.rpc('block_user',{other:id});$('#chatBox').hidden=true;chatWith=null;toast('Blocked');loadSocial()})};
@@ -1387,7 +1406,7 @@ function chestSVG(r){const C=RAR[r][2],K={B:'#14213d',L:C[2],D:C[1],S:C[0],G:'#f
 function renderChestChip(){const n=(S&&S.chests||[]).length;$('#hChest').hidden=!n;$('#hChestN').textContent=n;$('#hChest').setAttribute('aria-label',`Open loot chests (${n})`)}
 let chDaily=0;
 function openChests(daily){if(!S.chests||!S.chests.length){toast('No chests right now. Complete quests to find more!');return}chDaily=daily||0;showChest()}
-function showChest(){const c=S.chests[0],[rn,col]=RAR[c.r];$('#chT').textContent=chDaily?`Daily chest`:c.src==='tutorial'?'Your first chest!':'Loot chest';
+function showChest(){const c=S.chests[0],[rn,col]=RAR[c.r];$('#ctT').textContent=chDaily?`Daily chest`:c.src==='tutorial'?'Your first chest!':'Loot chest';
  $('#chPips').innerHTML=chDaily?`<div class="pips" aria-label="Day ${chDaily} of 7">${[1,2,3,4,5,6,7].map(d=>`<i class="${d<=chDaily?'on':''}${d===chDaily?' now':''}">${d===7?'⭐':d}</i>`).join('')}</div><p class="note" style="margin:0">Day ${chDaily} of 7. Come back every day. Day 7 is an Epic chest!</p>`:'';
  $('#chSub').innerHTML=`<span class="rar" style="background:${col}">${rn}</span>${S.chests.length>1?` · ${S.chests.length-1} more after this`:''}`;
  $('#chOpen').innerHTML=chestSVG(c.r);$('#chOpen').className='chestBtn';$('#chOpen').setAttribute('aria-label',`Open ${rn} chest`);$('#chOpen').disabled=false;
@@ -1405,7 +1424,7 @@ $('#chOpen').onclick=()=>{const b=$('#chOpen');if(b.disabled)return;b.disabled=t
   const left=S.chests.length;$('#chNext').hidden=false;$('#chNext').textContent=left?`Open next chest (${left} left)`:c.src==='tutorial'?'Next: equip it!':'Done';
   checkBadges();save();renderAll();bumpEl($('#hCoins').parentElement);$('#chNext').focus()},700)};
 $('#chNext').onclick=()=>{if(S.chests&&S.chests.length){chDaily=0;showChest()}else $('#chestBox').hidden=true};
-$('#chClose').onclick=()=>{$('#chestBox').hidden=true};
+$('#ctClose').onclick=()=>{$('#chestBox').hidden=true};
 $('#hChest').onclick=()=>openChests();
 /* ---------- daily chest + streak lost ---------- */
 function gameStart(prev){S.topLvl=Math.max(S.topLvl||0,levelOf(S.xp).lvl);

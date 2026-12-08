@@ -1,5 +1,5 @@
 // Offline support: LifeQuesting keeps working with no signal (e.g. underground at an MRT station).
-const V = 'lifequesting-v5';
+const V = 'lifequesting-v6';
 const CORE = ['./', './index.html', './brand/lifequesting-logo-white.svg', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './sfx/quest.mp3', './sfx/levelup.mp3', './sfx/chest.mp3', './sfx/rare.mp3', './sfx/hit.mp3', './sfx/zap.mp3', './sfx/fail.mp3'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
