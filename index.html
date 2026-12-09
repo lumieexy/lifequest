@@ -253,7 +253,7 @@ body::before,#onboard::before{top:0;bottom:0;background:color-mix(in srgb,var(--
 body::after,#onboard::after{bottom:0;height:60px;background:color-mix(in srgb,var(--bg) 72%,#000);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' shape-rendering='crispEdges'%3E%3Cpath d='M0 60V36h24v-8h24v-8h24v8h24v8h24v8h24v-12h24v-8h24v8h24v12h24V60z'/%3E%3C/svg%3E") repeat-x 0 100%/240px 60px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' shape-rendering='crispEdges'%3E%3Cpath d='M0 60V36h24v-8h24v-8h24v8h24v8h24v8h24v-12h24v-8h24v8h24v12h24V60z'/%3E%3C/svg%3E") repeat-x 0 100%/240px 60px}
 #onboard{isolation:isolate}
 #onboard::before,#onboard::after{position:absolute}
-@media (prefers-reduced-motion:no-preference){body::before,#onboard::before{animation:drift 90s linear infinite}@keyframes drift{to{-webkit-mask-position:240px 0;mask-position:240px 0}}.ttlLogo{animation:bob 2.4s steps(2,jump-none) infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+@media (prefers-reduced-motion:no-preference){body::before,#onboard::before{animation:drift 22s linear infinite}body::after,#onboard::after{animation:roll 7s linear infinite}@keyframes drift{to{-webkit-mask-position:240px 0;mask-position:240px 0}}@keyframes roll{to{-webkit-mask-position:240px 100%;mask-position:240px 100%}}.ttlLogo{animation:bob 2.4s steps(2,jump-none) infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
 
 /* ---------- creature cards ---------- */
 .crBar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
