@@ -253,7 +253,7 @@ body::before,#onboard::before{top:0;bottom:0;background:color-mix(in srgb,var(--
 body::after,#onboard::after{bottom:0;height:60px;background:color-mix(in srgb,var(--bg) 72%,#000);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' shape-rendering='crispEdges'%3E%3Cpath d='M0 60V36h24v-8h24v-8h24v8h24v8h24v8h24v-12h24v-8h24v8h24v12h24V60z'/%3E%3C/svg%3E") repeat-x 0 100%/240px 60px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' shape-rendering='crispEdges'%3E%3Cpath d='M0 60V36h24v-8h24v-8h24v8h24v8h24v8h24v-12h24v-8h24v8h24v12h24V60z'/%3E%3C/svg%3E") repeat-x 0 100%/240px 60px}
 #onboard{isolation:isolate}
 #onboard::before,#onboard::after{position:absolute}
-@media (prefers-reduced-motion:no-preference){body::before,body::after,#onboard::before,#onboard::after{right:-240px;will-change:transform}body::before,#onboard::before{animation:drift 22s linear infinite}body::after,#onboard::after{animation:roll 7s linear infinite}@keyframes drift{to{transform:translateX(-240px)}}@keyframes roll{to{transform:translateX(-240px)}}.ttlLogo{animation:bob 2.4s steps(2,jump-none) infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+@media (prefers-reduced-motion:no-preference){body::before,body::after,#onboard::before,#onboard::after{right:-240px;will-change:transform}body::before,#onboard::before{animation:drift 22s linear infinite}body::after,#onboard::after{animation:roll 7s linear infinite}@keyframes drift{to{transform:translateX(-240px)}}@keyframes roll{to{transform:translateX(-240px)}}body.still::before,body.still::after,body.still #onboard::before,body.still #onboard::after{animation:none!important}.ttlLogo{animation:bob 2.4s steps(2,jump-none) infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
 
 /* ---------- creature cards ---------- */
 .crBar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -754,7 +754,8 @@ nav.tabs button[aria-selected=true]{background:linear-gradient(#ffe27a,#ffc53d);
   <div class="sec"><h3>Layout</h3>
    <div class="row"><div><label for="lCols">Columns</label><select id="lCols"><option value="auto">Two on big screens</option><option value="one">Always one</option></select></div>
    <div><label for="lCorner">Corners</label><select id="lCorner"><option value="20">Round</option><option value="10">Soft</option><option value="3">Square</option></select></div>
-   <div><label for="lDense">Spacing</label><select id="lDense"><option value="comfy">Roomy</option><option value="compact">Compact</option></select></div></div>
+   <div><label for="lDense">Spacing</label><select id="lDense"><option value="comfy">Roomy</option><option value="compact">Compact</option></select></div>
+   <div><label for="lMotion">Background</label><select id="lMotion"><option value="on">Moving</option><option value="off">Still</option></select></div></div>
    <div class="row" style="margin-top:8px"><div><label for="lTitle">App name</label><input id="lTitle" maxlength="20" placeholder="LifeQuesting"></div></div>
   </div>
   <div class="sec"><h3>Today screen</h3><p class="note" style="margin-top:0">Show, hide and reorder the cards.</p><ul class="order" id="orderList"></ul></div>
@@ -981,7 +982,7 @@ const BADGES=[
  ['exl','🏛️','Sightseer','Visit 5 landmarks',s=>Object.keys(s.explore||{}).filter(k=>k[0]==='L').length>=5],
  ['steps','👟','10K club','Log 10,000 steps in a day',s=>Object.values(s.steps||{}).some(n=>n>=10000)]];
 
-function defStyle(){return{theme:'sky',bg:'#2f6bff',acc:'#2f6bff',mode:'auto',font:'nunito',head:'pixel',cols:'auto',corner:20,dense:'comfy',title:'LifeQuesting',order:['hero','quests','coach','log','bosses'],hide:[],av:{skin:'#f1c79e',hair:'short',hairC:'#3b2a1a',shirt:'#2f6bff',acc:'none',accC:'#ff4d6d',outfit:'tee',pet:'none',aura:'none',bgk:'plain'}}}
+function defStyle(){return{theme:'sky',bg:'#2f6bff',acc:'#2f6bff',mode:'auto',font:'nunito',head:'pixel',cols:'auto',corner:20,dense:'comfy',motion:'on',title:'LifeQuesting',order:['hero','quests','coach','log','bosses'],hide:[],av:{skin:'#f1c79e',hair:'short',hairC:'#3b2a1a',shirt:'#2f6bff',acc:'none',accC:'#ff4d6d',outfit:'tee',pet:'none',aura:'none',bgk:'plain'}}}
 function blank(){return{v:2,name:'',xp:0,coins:0,stats:{},realms:['fitness','health','study','money'],custom:{},quests:[],done:{},streak:0,best:0,lastFull:'',totalQuests:0,perfect:0,logs:0,styled:false,goals:[],weights:[],workouts:[],prs:0,rewards:[{id:uid(),t:'Movie night',c:80},{id:uid(),t:'Favourite snack',c:50},{id:uid(),t:'Something new for my hobby',c:400}],claims:[],badges:[],explore:{},steps:{},inv:{boost:0,magnet:0,shield:0},shielded:{},grantedLvl:1,wk:null,lw:null,partyMine:{},partyBonus:{},duelPaid:{},style:defStyle()}}
 function migrate(o){const s=Object.assign(blank(),o);s.style=Object.assign(defStyle(),o.style||{});s.style.av=Object.assign(defStyle().av,(o.style||{}).av||{});if(!s.style.title||s.style.title==='LifeQuest')s.style.title='LifeQuesting';if(Array.isArray(s.style.order)&&!s.style.order.includes('coach')){const i=s.style.order.indexOf('quests');s.style.order.splice(i<0?s.style.order.length:i+1,0,'coach')}
  if(!o.v){const map={str:'fitness',end:'fitness',vit:'health',wis:'mind'};s.stats={};Object.entries(o.stats||{}).forEach(([k,v])=>{const r=map[k]||'mind';s.stats[r]=(s.stats[r]||0)+v});
@@ -1012,7 +1013,7 @@ function applyStyle(st){st=st||(S?S.style:defStyle());const r=document.documentE
  r.setProperty('--body',FONTS[st.font]||FONTS.nunito);if(FONTURL[st.font]&&!document.getElementById('f-'+st.font)){const l=document.createElement('link');l.id='f-'+st.font;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FONTURL[st.font]+'&display=swap';document.head.append(l)}r.setProperty('--head',st.head==='pixel'?'"Press Start 2P",monospace':(FONTS[st.font]||FONTS.nunito));r.setProperty('--headSize',st.head==='pixel'?'13px':'21px');
  r.setProperty('--radius',st.corner+'px');r.setProperty('--pad',st.dense==='compact'?'12px':'18px');r.setProperty('--gap',st.dense==='compact'?'10px':'16px');
  if(st.mode==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',st.mode);
- document.body.classList.toggle('one',st.cols==='one');document.body.classList.toggle('compact',st.dense==='compact');
+ document.body.classList.toggle('one',st.cols==='one');document.body.classList.toggle('compact',st.dense==='compact');document.body.classList.toggle('still',st.motion==='off');
  $('#appTitle').textContent=st.title||'LifeQuesting';document.title=st.title||'LifeQuesting';
  const g=$('#todayGrid');st.order.forEach(k=>{const c=g.querySelector(`[data-card="${k}"]`);if(c){g.appendChild(c);c.hidden=st.hide.includes(k)}})}
 function setStyle(p){Object.assign(S.style,p);S.styled=true;checkBadges();save();applyStyle();renderAll()}
@@ -1279,7 +1280,7 @@ $('#puBox').addEventListener('click',e=>{const b=e.target.closest('[data-pu]');i
 
 /* customise tab */
 function renderStyle(){const st=S.style;$('#themePick').innerHTML=themeButtons(st.theme);
- $('#cBg').value=st.bg;$('#cAcc').value=st.acc;$('#cMode').value=st.mode;$('#fBody').value=st.font;$('#fHead').value=st.head;$('#lCols').value=st.cols;$('#lCorner').value=String(st.corner);$('#lDense').value=st.dense;
+ $('#cBg').value=st.bg;$('#cAcc').value=st.acc;$('#cMode').value=st.mode;$('#fBody').value=st.font;$('#fHead').value=st.head;$('#lCols').value=st.cols;$('#lCorner').value=String(st.corner);$('#lDense').value=st.dense;$('#lMotion').value=st.motion||'on';
  if(document.activeElement!==$('#lTitle'))$('#lTitle').value=st.title;
  const a=st.av,lv=(S.creator&&isAdm)?999:levelOf(S.xp).lvl,AVF={hair:'hair',outfit:'outfit',acc:'acc',pet:'pet',aura:'aura',bgk:'bgk'};$$('[data-item]').forEach(sel=>{const k=sel.dataset.item;sel.innerHTML=ITEMS[k].map(([id,n,l])=>`<option value="${id}"${l>lv&&!own(k,id)?' disabled':''}${a[k]===id?' selected':''}>${esc(n)}${l>lv?(own(k,id)?' ✨ from chest':` 🔒 Lv ${l}`):''}</option>`).join('')});
  $('#aSkin').value=a.skin;$('#aHairC').value=a.hairC;$('#aShirt').value=a.shirt;$('#aAccC').value=a.accC;$('#aPetC').value=okHex(a.petC)?a.petC:(PETS[a.pet]||PETS.cat).c;$('#aPetC').disabled=!PETS[a.pet];
@@ -1290,7 +1291,7 @@ function renderStyle(){const st=S.style;$('#themePick').innerHTML=themeButtons(s
 $('#themePick').addEventListener('click',e=>{const b=e.target.closest('[data-theme-k]');if(!b)return;const k=b.dataset.themeK,[,bg,acc]=THEMES[k];setStyle({theme:k,bg,acc,mode:DARKT.includes(k)?'dark':(S.style.mode==='dark'&&DARKT.includes(S.style.theme)?'auto':S.style.mode)})});
 $('#cBg').addEventListener('input',e=>setStyle({bg:e.target.value,theme:'custom'}));$('#cAcc').addEventListener('input',e=>setStyle({acc:e.target.value,theme:'custom'}));
 $('#cMode').onchange=e=>setStyle({mode:e.target.value});$('#fBody').onchange=e=>setStyle({font:e.target.value});$('#fHead').onchange=e=>setStyle({head:e.target.value});
-$('#lCols').onchange=e=>setStyle({cols:e.target.value});$('#lCorner').onchange=e=>setStyle({corner:+e.target.value});$('#lDense').onchange=e=>setStyle({dense:e.target.value});
+$('#lCols').onchange=e=>setStyle({cols:e.target.value});$('#lCorner').onchange=e=>setStyle({corner:+e.target.value});$('#lDense').onchange=e=>setStyle({dense:e.target.value});$('#lMotion').onchange=e=>setStyle({motion:e.target.value});
 $('#lTitle').addEventListener('input',e=>setStyle({title:e.target.value.trim()||'LifeQuesting'}));
 const AVK={aSkin:'skin',aHair:'hair',aHairC:'hairC',aShirt:'shirt',aAcc:'acc',aAccC:'accC',aOut:'outfit',aPet:'pet',aPetC:'petC',aAura:'aura',aBgk:'bgk'};
 Object.keys(AVK).forEach(id=>$('#'+id).addEventListener('input',e=>{const k=AVK[id];if(ITEMS[k]&&!isUnlocked(k,e.target.value)){toast('That item is still locked');renderStyle();return}S.style.av[k]=e.target.value;if(k==='pet')delete S.style.av.petC;setStyle({})})); // a new pet starts in its own colour
