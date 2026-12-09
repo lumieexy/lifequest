@@ -243,6 +243,7 @@ button.chip{border:0;cursor:pointer;font:inherit;color:inherit;min-height:0}
 .ttlGo{background:var(--coin);color:#14213d;font-size:15px;padding:18px 34px;border-radius:12px;box-shadow:0 6px 0 #b8860b;margin-top:8px}
 .ttlGo:active{transform:translateY(4px);box-shadow:0 2px 0 #b8860b}
 .ttlIn{background:none;color:var(--onbg);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+@media (min-width:600px) and (min-height:900px){.ttl{gap:clamp(24px,4vh,40px);padding:clamp(24px,6vh,64px) 0}.ttlLogo{width:min(560px,80%)}.ttl h1{font-size:clamp(44px,7vw,68px)}.ttl p{font-size:20px}.ttlQ{width:min(560px,100%);gap:12px}.ttlQ li{padding:20px 24px;font-size:19px}.ttlQ b{font-size:13px}.ttlGo{font-size:20px;padding:24px 56px}}
 @media (prefers-reduced-motion:no-preference){.ttlGo{animation:ttlPulse 1.6s steps(2,jump-none) infinite}@keyframes ttlPulse{50%{box-shadow:0 6px 0 #b8860b,0 0 0 6px rgb(255 197 61/.35)}}}
 .pick.cls{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .pick.cls small{display:block;font-weight:600;font-size:12px;line-height:1.3;opacity:.75;text-align:center;margin-top:2px}
