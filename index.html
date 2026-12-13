@@ -712,6 +712,7 @@ nav.tabs button[aria-selected=true]{background:linear-gradient(#ffe27a,#ffc53d);
   <h2 class="hd">Save &amp; profile</h2>
   <div class="row"><div><label for="pName">Hero name</label><input id="pName"></div><button class="btn fit" id="pSave">Save name</button></div>
   <div class="row" style="margin-top:12px;gap:8px"><button class="btn ghost fit" id="fxSnd" aria-pressed="true">🔊 Sounds on</button><button class="btn ghost fit" id="fxVib" aria-pressed="true">📳 Vibration on</button></div>
+  <div class="row" style="margin-top:12px"><div><label for="fxVol">Sound volume</label><input id="fxVol" type="range" min="0" max="100" step="5" style="accent-color:var(--accent);padding:0"></div></div>
   <div class="row" style="margin-top:12px"><button class="btn" id="instBtn" hidden>📲 Install LifeQuesting app</button></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" id="pExport">Copy save code</button></div>
   <div class="row" style="margin-top:8px"><div><label for="pImport">Load a save code</label><input id="pImport" placeholder="Paste a save code"></div><button class="btn ghost fit" id="pLoad">Load</button></div>
@@ -1582,8 +1583,9 @@ applyStyle();
 /* ---------- game feel: sounds, vibration, effects ---------- */
 const SFXN=['quest','levelup','chest','rare','hit','zap','fail'],SFX={};
 function sndOn(){return !S||!S.fx||S.fx.snd!==false}
+function sndVol(){const v=S&&S.fx&&S.fx.vol;return v==null?.55:v}
 function vibOn(){return !S||!S.fx||S.fx.vib!==false}
-function sfx(n){if(!sndOn())return;try{let a=SFX[n];if(!a){a=SFX[n]=new Audio('sfx/'+n+'.mp3');a.preload='auto'}const c=a.paused?a:a.cloneNode();c.volume=.55;c.currentTime=0;const p=c.play();if(p)p.catch(()=>{})}catch(_){}}
+function sfx(n){if(!sndOn())return;try{let a=SFX[n];if(!a){a=SFX[n]=new Audio('sfx/'+n+'.mp3');a.preload='auto'}const c=a.paused?a:a.cloneNode();c.volume=sndVol();c.currentTime=0;const p=c.play();if(p)p.catch(()=>{})}catch(_){}}
 function buzz(p){if(!vibOn())return;try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 let lastTap={x:innerWidth/2,y:innerHeight/2,t:0};
@@ -1750,8 +1752,10 @@ function renderTut(){const c=$('#tutCard');if(!S||!S.tut||S.tut>=4){c.hidden=tru
  $('#tutSkip').onclick=()=>{S.tut=4;S.login={last:today(),day:1};save();renderAll();toast('Tutorial skipped. Tap 🎁 when you find chests!')}}
 function tutDone(){S.tut=4;S.login={last:today(),day:1};const need=xpForLevel(2)-S.xp;if(need>0)gain(need,null,20);toast('Tutorial complete! Welcome to LifeQuesting 🎉')}
 /* settings */
-function renderFx(){const s=sndOn(),v=vibOn();$('#fxSnd').textContent=s?'🔊 Sounds on':'🔇 Sounds off';$('#fxSnd').setAttribute('aria-pressed',s);$('#fxVib').textContent=v?'📳 Vibration on':'📴 Vibration off';$('#fxVib').setAttribute('aria-pressed',v)}
-$('#fxSnd').onclick=()=>{S.fx=S.fx||{};S.fx.snd=!sndOn();save();renderFx();if(sndOn())sfx('quest')};
+function renderFx(){const s=sndOn(),v=vibOn();$('#fxSnd').textContent=s?'🔊 Sounds on':'🔇 Sounds off';$('#fxSnd').setAttribute('aria-pressed',s);$('#fxVib').textContent=v?'📳 Vibration on':'📴 Vibration off';$('#fxVib').setAttribute('aria-pressed',v);$('#fxVol').value=Math.round(sndVol()*100)}
+$('#fxVol').oninput=e=>{S.fx=S.fx||{};S.fx.vol=e.target.value/100;S.fx.snd=S.fx.vol>0;save();renderFx()};
+$('#fxVol').onchange=()=>sfx('quest');
+$('#fxSnd').onclick=()=>{S.fx=S.fx||{};S.fx.snd=!sndOn();if(S.fx.snd&&!S.fx.vol&&S.fx.vol!=null)S.fx.vol=.55;save();renderFx();if(sndOn())sfx('quest')};
 $('#fxVib').onclick=()=>{S.fx=S.fx||{};S.fx.vib=!vibOn();save();renderFx();buzz(40)};
 renderFx();
 if(S){S.inv=S.inv||{boost:0,magnet:0,shield:0};S.shielded=S.shielded||{};const g=grantLevels();useShieldIfNeeded();const prevStreak=S.streak;recalcStreak();save();renderAll();gameStart(prevStreak);if(g.length)setTimeout(()=>toast(`Level rewards added: ${g.slice(0,4).join(', ')}${g.length>4?'…':''}`),600)}else showOnboard();
