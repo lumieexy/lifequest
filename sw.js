@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
   if (!mine && !lib) return; // never cache Supabase data (friends, chat, saves)
   if (mine && (r.mode === 'navigate' || u.pathname.endsWith('/index.html') || u.pathname.endsWith('/config.js'))) {
     // Newest version when online, saved copy when offline.
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put(r.mode === 'navigate' ? './index.html' : r, c)); return res; })
+    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put(r.mode === 'navigate' && !/\/(privacy|terms)(\.html)?$/.test(u.pathname) ? './index.html' : r, c)); return res; })
       .catch(() => caches.match(r).then(m => m || caches.match('./index.html'))));
     return;
   }
