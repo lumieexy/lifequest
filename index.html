@@ -866,6 +866,7 @@ nav.tabs button[aria-selected=true]{background:linear-gradient(#ffe27a,#ffc53d);
    <div class="row" style="margin-top:12px"><button class="btn" id="auGo">Sign in</button><button class="btn ghost" id="auSwitch">I'm new: create account</button></div>
    <button class="btn ghost sm" id="auForgot" style="margin-top:8px">Forgot password?</button>
    <p class="note" id="auMsg" role="status"></p>
+   <p class="note">By creating an account you agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>. Under 13? Ask a parent or guardian to agree first.</p>
   </div>
   <div id="acReset" hidden>
    <p class="sub" style="margin-top:8px">Choose a new password.</p>
@@ -883,6 +884,7 @@ nav.tabs button[aria-selected=true]{background:linear-gradient(#ffe27a,#ffc53d);
    <div class="row" style="margin-top:10px"><button class="btn ghost" id="acSync">☁️ Back up now</button><button class="btn ghost" data-fb="idea">💬 Feedback</button></div>
    <div class="row" style="margin-top:8px"><button class="btn ghost" id="acAdmin" hidden>📊 Admin dashboard</button><button class="btn ghost" id="meOut">Sign out</button></div>
    <div class="row" style="margin-top:8px"><button class="btn ghost sm fit" id="acDelete" style="color:var(--hp)">Delete my account</button></div>
+   <p class="note"><a href="terms.html">Terms and player rules</a> · <a href="privacy.html">Privacy policy</a></p>
   </div>
  </div>
 </div>
@@ -1043,7 +1045,8 @@ function useShieldIfNeeded(){S.inv=S.inv||{boost:0,magnet:0,shield:0};S.shielded
  const y=new Date();y.setDate(y.getDate()-1);const yd=iso(y);const b=new Date(y);b.setDate(b.getDate()-1);
  if(!dayCounts(yd)&&dayCounts(iso(b))){S.shielded[yd]=true;S.inv.shield--;setTimeout(()=>toast('🛡️ Streak Shield used: your streak is safe!'),800)}}
 function avBg(k){return{plain:'var(--soft)',sunrise:'linear-gradient(#ffb199,#ffd86f)',night:'radial-gradient(circle at 20% 25%,#fff 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(#1e2a78,#0b1033)',forest:'linear-gradient(#9be7a8,#2f7a4f)',galaxy:'radial-gradient(circle at 70% 30%,#fff 1px,transparent 1.5px) 0 0/18px 18px,linear-gradient(135deg,#2b1055,#7597de)',gold:'linear-gradient(135deg,#fff3b0,#d4a017)'}[k]||'var(--soft)'}
-function avatarSVG(av,lvl,size){const s=av.skin,h=av.hairC,sh=av.shirt,ac=av.accC,o=av.outfit||'tee';
+// Friends' avatars come from their own saves, so only real colours may reach the HTML.
+function avatarSVG(av,lvl,size){const hx=c=>okHex(c)?c:'#888888',s=hx(av.skin),h=hx(av.hairC),sh=hx(av.shirt),ac=hx(av.accC),o=av.outfit||'tee';
  const H={short:`<rect x="5" y="2" width="6" height="2" fill="${h}"/><rect x="4" y="3" width="1" height="2" fill="${h}"/><rect x="11" y="3" width="1" height="2" fill="${h}"/>`,
   long:`<rect x="5" y="2" width="6" height="2" fill="${h}"/><rect x="4" y="3" width="1" height="7" fill="${h}"/><rect x="11" y="3" width="1" height="7" fill="${h}"/>`,
   bun:`<rect x="7" y="0" width="2" height="2" fill="${h}"/><rect x="5" y="2" width="6" height="2" fill="${h}"/>`,
@@ -1459,7 +1462,7 @@ async function loadSocial(){if(!me)return;
  const [{data:rows},{data:party},{data:duels}]=await Promise.all([sb.from('friendships').select('*'),sb.from('party_quests').select('*').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}),sb.from('duels').select('*').gte('week_start',weekStart(new Date(Date.now()-14*864e5)))]);
  soc.rows=rows||[];soc.party=party||[];soc.duels=duels||[];
  const ids=new Set();soc.rows.forEach(r=>{ids.add(r.requester);ids.add(r.addressee)});soc.party.forEach(q=>q.members.forEach(m=>ids.add(m)));soc.duels.forEach(d=>{ids.add(d.a);ids.add(d.b)});ids.delete(me.id);
- if(ids.size){const {data:ps}=await sb.from('profiles').select('id,username,friend_code,hero,week_start,week_xp').in('id',[...ids]);soc.prof={};(ps||[]).forEach(x=>soc.prof[x.id]=x)}else soc.prof={};
+ if(ids.size){const {data:ps}=await sb.from('profiles').select('id,username,hero,week_start,week_xp').in('id',[...ids]);soc.prof={};(ps||[]).forEach(x=>soc.prof[x.id]=x)}else soc.prof={};
  const qids=soc.party.map(q=>q.id);soc.done=[];if(qids.length){const {data:dn}=await sb.from('party_done').select('*').in('quest_id',qids);soc.done=dn||[]}
  payParty();payDuels();renderAll();renderSocial()}
 const other=r=>r.requester===me.id?r.addressee:r.requester;
@@ -1490,8 +1493,8 @@ function renderSocial(){if(!me||!myProf)return;const ws=weekStart();
 function payParty(){soc.party.forEach(q=>{const dn=soc.done.filter(d=>d.quest_id===q.id).map(d=>d.user_id);if(q.members.every(m=>dn.includes(m))&&dn.includes(me.id)&&!S.partyBonus[q.id]){S.partyBonus[q.id]=1;const b=Math.round(q.xp*.5);gain(b,null);toast(`🤝 Party complete: ${q.title}! +${b} bonus XP`);save()}})}
 function payDuels(){const ws=weekStart();soc.duels.filter(d=>d.status==='accepted'&&d.week_start<ws&&!S.duelPaid[d.id]).forEach(d=>{const op=d.a===me.id?d.b:d.a,mx=xpFor(me.id,d.week_start),ox=xpFor(op,d.week_start),x=mx>ox?150:mx===ox?50:20;S.duelPaid[d.id]=1;gain(x,null);toast(mx>ox?`🏆 You won your duel vs @${pname(op)}! +150 XP`:mx===ox?`Duel tied with @${pname(op)}. +50 XP`:`Duel vs @${pname(op)} done. +20 XP for taking part`);save()})}
 $('#afGo').onclick=async()=>{const v=$('#afIn').value.trim();if(!v)return;const code=/^[A-Za-z0-9]{6}$/.test(v)&&/[0-9]/.test(v)?v.toUpperCase():null;
- let q=sb.from('profiles').select('id,username');q=code?q.or(`friend_code.eq.${code},username.eq.${v.toLowerCase()}`):q.eq('username',v.toLowerCase().replace(/^@/,''));
- const {data,error}=await q.limit(1);if(error||!data||!data.length){toast('No player found with that name or code');return}
+ const q=sb.rpc('find_player',{q:code||v.toLowerCase().replace(/^@/,'')});
+ const {data,error}=await q;if(error||!data||!data.length){toast('No player found with that name or code');return}
  const t=data[0];if(t.id===me.id){toast('That\u2019s you!');return}
  const r=await sb.from('friendships').insert({requester:me.id,addressee:t.id});if(r.error){toast(/duplicate|unique/i.test(r.error.message)?'You\u2019re already connected (or there\u2019s a pending request or block).':r.error.message);return}
  $('#afIn').value='';toast(`Friend request sent to @${t.username}`);loadSocial()};
