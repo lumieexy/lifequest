@@ -1,0 +1,21 @@
+name: Keep Supabase project awake
+
+# Free Supabase projects pause after about a week without activity.
+# This makes one read request each Monday so the project stays active.
+on:
+  schedule:
+    - cron: "0 9 * * 1"   # every Monday 09:00 UTC
+  workflow_dispatch:       # lets you press "Run workflow" to test
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the Supabase REST API
+        # This is the same publishable key the site already ships in config.js.
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://rzlujehwuwafnymfowjt.supabase.co/rest/v1/" \
+            -H "apikey: sb_publishable_ILGQLNTzAmJ6joNFjud6PQ_Vbnp68Bn")
+          echo "HTTP $status"
+          test "$status" -lt 400
