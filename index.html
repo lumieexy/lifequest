@@ -1791,5 +1791,20 @@ try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hos
 if(S)rollWeek();initSocial();
 }
 </script>
+<div id="pdpa-notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:36rem;margin:0 auto;padding:14px 16px;border-radius:12px;background:#1f2430;color:#fff;font:14px/1.5 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+<span style="flex:1 1 220px">We store your sign-in session and game progress in your browser so LifeQuesting works. Read our <a href="privacy.html" style="color:#9cc2ff">privacy policy</a>, including how to contact our Data Protection Officer.</span>
+<button id="pdpa-agree" style="background:#fff;color:#1f2430;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer">I agree</button>
+</div>
+<script>
+(function () {
+  var key = 'lifequest-pdpa-ack-v1', box = document.getElementById('pdpa-notice');
+  try { if (localStorage.getItem(key)) return; } catch (e) {}
+  box.hidden = false;
+  document.getElementById('pdpa-agree').onclick = function () {
+    try { localStorage.setItem(key, new Date().toISOString()); } catch (e) {}
+    box.hidden = true;
+  };
+})();
+</script>
 </body>
 </html>
