@@ -102,6 +102,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pick .sw i{flex:1}
 .pick .big{font-size:26px}
 .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+/* Password pictures: a shield that upgrades wood > iron > gold, and a locked door the hero bumps into */
+.pwGear{position:relative;display:grid;justify-items:center;gap:8px;margin-top:14px;font-size:15px;font-weight:700;text-align:center}.pwSh{width:128px;height:128px}
+.pwGear::after{content:"★  ★  ★  ★";position:absolute;left:50%;top:44px;width:300px;margin-left:-150px;font-size:32px;line-height:1;color:#ffd24d;pointer-events:none;opacity:0}.pwGear[data-g="3"]::after{animation:pwStars .9s steps(9)}.card:has(>div>[data-g="door"],>div>[data-g="weak"]){animation:pwNo .4s steps(6)}
+@keyframes pwStars{0%{opacity:0;transform:scale(.3)}40%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.2)}}
+.pwSh .o{fill:#2a1a0e}.pwSh .f{fill:#9a6234}.pwSh .h{fill:#b87c48}.pwSh .c{fill:#6b3a18}
+[data-g="2"] .pwSh .f{fill:#9aa6bd}[data-g="2"] .pwSh .h{fill:#d5dcea}[data-g="2"] .pwSh .c{fill:#5c6784}[data-g="3"] .pwSh .f{fill:#ffc53d}[data-g="3"] .pwSh .h{fill:#fff0a8}[data-g="3"] .pwSh .c{fill:#b8700b}
+[data-g="2"] .pwSh,[data-g="3"] .pwSh{animation:pwUp .4s steps(5)}[data-g="weak"] .pwSh{animation:pwNo .4s steps(6)}
+.pwScene{display:none;align-items:flex-end;flex:none}[data-g="door"] .pwSh{display:none}[data-g="door"] .pwScene{display:flex}
+.pwHero svg{display:block;width:min(104px,30vw);height:auto}.pwDoor{width:min(124px,36vw);height:auto;display:block}[data-g="door"] .pwHero{animation:pwBump .7s steps(9)}[data-g="door"] .pwDoor{animation:pwNo .3s .28s steps(5)}
+.pwScene{position:relative}[data-g="door"] .pwScene::after{content:"★ ★";position:absolute;left:26px;top:-14px;font-size:28px;line-height:1;color:#ffb300;animation:pwStar .8s steps(6)}
+@keyframes pwUp{0%{transform:scale(.7)}50%{transform:scale(1.35) rotate(-8deg)}}@keyframes pwNo{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes pwBump{0%{transform:translateX(-60px)}40%{transform:translateX(30px)}60%{transform:translateX(-24px) rotate(-18deg)}}@keyframes pwStar{0%,35%{opacity:0}60%{opacity:1;transform:translateX(6px)}}
+.pwWin{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;animation:pwFade .3s 1s both}.pwWin>div{position:relative;animation:pwPop .3s steps(5)}.pwWin .pwDoor{width:270px;height:270px;filter:drop-shadow(0 0 50px #ffd24d)}
+.pwWin .lf{transform:scaleX(.14);transform-origin:3px 0;animation:pwOpen .45s .15s steps(7) backwards}.pwWin .tk{position:absolute;left:50px;top:72px;width:170px;height:170px;animation:pwPop .3s .5s steps(5) backwards}
+@keyframes pwOpen{from{transform:none}}@keyframes pwPop{from{transform:scale(0)}}@keyframes pwFade{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.card:has(.pwGear),.pwGear::after,.pwGear *,.pwGear .pwScene::after,.pwWin,.pwWin *{animation:none!important}}
 .empty{color:var(--muted);text-align:center;padding:14px}
 .x{background:none;color:var(--muted);min-height:36px;width:36px;font-size:18px;flex:none}
 .sec{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}
@@ -861,7 +877,9 @@ nav.tabs button[aria-selected=true]{background:linear-gradient(#ffe27a,#ffc53d);
   <div id="acOff">
    <p class="sub" style="margin-top:8px">Sign in to back up your progress, play on any device and add friends.</p>
    <div class="row"><div><label for="auEmail">Email</label><input id="auEmail" type="email" autocomplete="email"></div></div>
-   <div class="row" style="margin-top:8px" id="auPassRow"><div><label for="auPass">Password</label><input id="auPass" type="password" autocomplete="current-password" minlength="6"></div></div>
+   <div class="row" style="margin-top:8px" id="auPassRow"><div><label for="auPass">Password</label><input id="auPass" type="password" autocomplete="current-password"></div></div>
+   <div class="pwGear" id="auGear" hidden><svg class="pwSh" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path class="o" d="M2 1h12v8h-1v2h-1v2h-2v1h-1v1H7v-1H6v-1H4v-2H3V9H2z"/><path class="f" d="M3 2h10v7h-1v2h-1v1h-2v1H7v-1H5v-1H4V9H3z"/><path class="h" d="M4 3h3v5H5V7H4z"/><path class="c" d="M7 4h2v2h2v2H9v3H7V8H5V6h2z"/></svg><b class="pwScene" aria-hidden="true"><i class="pwHero"></i><svg class="pwDoor" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#4a4f66" d="M2 0h12v1h1v15H1V1h1z"/><path fill="#ffe58a" d="M3 2h10v14H3z"/><g class="lf"><path fill="#8a4f24" d="M3 2h10v14H3z"/><path fill="#6b3a18" d="M6 2h1v14H6zM9 2h1v14H9z"/><path fill="#ffd24d" d="M10 8h2v2h-2z"/></g></svg></b><span role="status"></span></div>
+   <p class="note" id="auRules" hidden><b>Weak:</b> 8 characters or fewer, the same few characters repeated, or a common start like “password” or “12345”.<br><b>Strong:</b> 14 or more characters, or 10 or more that mix at least three of: small letters, capitals, numbers and symbols.</p>
    <div class="row" style="margin-top:8px" id="auUserRow" hidden><div><label for="auUser">Username (3–20 lowercase letters, numbers or _)</label><input id="auUser" autocomplete="username" maxlength="20"></div></div>
    <div class="row" style="margin-top:12px"><button class="btn" id="auGo">Sign in</button><button class="btn ghost" id="auSwitch">I'm new: create account</button></div>
    <button class="btn ghost sm" id="auForgot" style="margin-top:8px">Forgot password?</button>
@@ -870,7 +888,9 @@ nav.tabs button[aria-selected=true]{background:linear-gradient(#ffe27a,#ffc53d);
   </div>
   <div id="acReset" hidden>
    <p class="sub" style="margin-top:8px">Choose a new password.</p>
-   <div class="row"><div><label for="rsPass">New password</label><input id="rsPass" type="password" autocomplete="new-password" minlength="6"></div><button class="btn fit" id="rsGo">Save password</button></div>
+   <div class="row"><div><label for="rsPass">New password</label><input id="rsPass" type="password" autocomplete="new-password"></div><button class="btn fit" id="rsGo">Save password</button></div>
+   <div class="pwGear" id="rsGear" hidden><svg class="pwSh" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path class="o" d="M2 1h12v8h-1v2h-1v2h-2v1h-1v1H7v-1H6v-1H4v-2H3V9H2z"/><path class="f" d="M3 2h10v7h-1v2h-1v1h-2v1H7v-1H5v-1H4V9H3z"/><path class="h" d="M4 3h3v5H5V7H4z"/><path class="c" d="M7 4h2v2h2v2H9v3H7V8H5V6h2z"/></svg><span role="status"></span></div>
+   <p class="note"><b>Weak:</b> 8 characters or fewer, the same few characters repeated, or a common start like “password” or “12345”.<br><b>Strong:</b> 14 or more characters, or 10 or more that mix at least three of: small letters, capitals, numbers and symbols.</p>
    <p class="note" id="rsMsg" role="status"></p>
   </div>
   <div id="acPick" hidden>
@@ -1382,20 +1402,29 @@ async function makeProfile(u){u=u.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.t
  const {error}=await sb.from('profiles').insert({id:me.id,username:u,hero:heroCard()});
  if(error){$('#acctBox').hidden=false;acView('acPick');$('#pkUser').value=u;$('#pkMsg').textContent=/duplicate|unique/i.test(error.message)?'That username is taken. Try another.':error.message;return false}
  afterAuth();return true}
+/* Why a password is weak, in words, or '' when it is not. */
+function pwWhy(p){const c=p.match(/^(password|qwerty|letmein|iloveyou|welcome|abc123|12345)/i);return p.length<9?`only ${p.length} character${p.length>1?'s':''}, 9 or more is better`:new Set(p).size<5?'it repeats the same few characters':c?`it starts with “${c[0]}”, which is easy to guess`:''}
+/* How good a new password looks: 0 empty, 1 weak, 2 okay, 3 strong. Only guides the picture; the server decides what is allowed. */
+function pwLevel(p){if(!p)return 0;if(pwWhy(p))return 1;const k=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r=>r.test(p)).length;return p.length>=14||(p.length>=10&&k>=3)?3:2}
+function pwGear(id,g,say){const b=$('#'+id);b.hidden=!g;b.dataset.g='';void b.offsetWidth;b.dataset.g=g||'';b.querySelector('span').textContent=say||{2:'Iron shield: make it longer for gold',3:'✓ Strong password. Gold shield!',weak:'That shield won\u2019t hold yet',door:'The door stays locked'}[g]||'';
+ if(g==='door')b.querySelector('.pwHero').innerHTML=avatarSVG(S&&S.style&&S.style.av||{skin:'#f2c9a0',hair:'short',hairC:'#5a3825',shirt:'#2f6bff',accC:'#ffd24d',outfit:'tee'},1,48)}
+function pwWin(){const w=document.createElement('div');w.className='pwWin';w.setAttribute('aria-hidden','true');w.innerHTML=`<div>${$('#auGear .pwDoor').outerHTML}<svg class="tk" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#16a34a" d="M9 2h2v2h-1v1H9v1H8v1H7v1H6v1H4V8H3V7H2V5h2v1h1v1h1V6h1V5h1V4h1z"/></svg></div>`;document.body.append(w);setTimeout(()=>w.remove(),1300)}
+const pwType=(inp,gear,on)=>$(inp).addEventListener('input',()=>{const l=on()?pwLevel($(inp).value):0,b=$('#'+gear);if(b.hidden?l:b.dataset.g!==String(l)||l===1)pwGear(gear,l,l===1&&'Weak: '+pwWhy($(inp).value))});
+pwType('#auPass','auGear',()=>signup);pwType('#rsPass','rsGear',()=>true);
 let resetMode=false;
-function renderAuth(){$('#auUserRow').hidden=!signup||resetMode;$('#auPassRow').hidden=resetMode;$('#auSwitch').hidden=resetMode;$('#auForgot').textContent=resetMode?'Back to sign in':'Forgot password?';if(resetMode){$('#auGo').textContent='Email me a reset link';return}$('#auGo').textContent=signup?'Create account':'Sign in';$('#auSwitch').textContent=signup?'I already have an account':'I\u2019m new: create account';$('#auPass').autocomplete=signup?'new-password':'current-password'}
+function renderAuth(){$('#auRules').hidden=!signup||resetMode;pwGear('auGear',0);if(signup&&!resetMode)$('#auPass').dispatchEvent(new Event('input'));$('#auUserRow').hidden=!signup||resetMode;$('#auPassRow').hidden=resetMode;$('#auSwitch').hidden=resetMode;$('#auForgot').textContent=resetMode?'Back to sign in':'Forgot password?';if(resetMode){$('#auGo').textContent='Email me a reset link';return}$('#auGo').textContent=signup?'Create account':'Sign in';$('#auSwitch').textContent=signup?'I already have an account':'I\u2019m new: create account';$('#auPass').autocomplete=signup?'new-password':'current-password'}
 $('#auSwitch').onclick=()=>{signup=!signup;$('#auMsg').textContent='';renderAuth()};
 $('#auForgot').onclick=()=>{resetMode=!resetMode;$('#auMsg').textContent='';renderAuth()};
-$('#rsGo').onclick=async()=>{const pw=$('#rsPass').value;if(pw.length<6){$('#rsMsg').textContent='Use at least 6 characters.';return}const {error}=await sb.auth.updateUser({password:pw});if(error){$('#rsMsg').textContent=error.message;return}$('#rsPass').value='';toast('Password updated');afterAuth();acView(me&&myProf?'acOn':'acOff')};
+$('#rsGo').onclick=async()=>{const pw=$('#rsPass').value;if(pw.length<6){pwGear('rsGear','weak');$('#rsMsg').textContent='Use at least 6 characters.';return}const {error}=await sb.auth.updateUser({password:pw});if(error){if(/password/i.test(error.message))pwGear('rsGear','weak');$('#rsMsg').textContent=error.message;return}$('#rsPass').value='';pwGear('rsGear',0);pwWin();toast('Password updated');afterAuth();acView(me&&myProf?'acOn':'acOff')};
 $('#auGo').onclick=async()=>{const em=$('#auEmail').value.trim(),pw=$('#auPass').value,m=$('#auMsg');
- if(resetMode){if(!em){m.textContent='Enter your email.';return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});m.textContent=error?error.message:'If that email has an account, a reset link is on its way.';return}if(!em||pw.length<6){m.textContent='Enter your email and a password of at least 6 characters.';return}
+ if(resetMode){if(!em){m.textContent='Enter your email.';return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});m.textContent=error?error.message:'If that email has an account, a reset link is on its way.';return}const short=signup?pw.length<6:!pw;if(!em||short){if(short)pwGear('auGear',signup?'weak':'door');m.textContent=signup?'Enter your email and a password of at least 6 characters.':'Enter your email and password.';return}
  $('#auGo').disabled=true;m.textContent=signup?'Creating your account…':'Signing in…';
  try{if(signup){const u=$('#auUser').value.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(u)){m.textContent='Pick a username: 3–20 lowercase letters, numbers or _.';return}
    const {data:tk}=await sb.from('profiles').select('id').eq('username',u).maybeSingle().then(r=>r,()=>({data:null}));if(tk){m.textContent='That username is taken. Try another.';return}
    try{localStorage.setItem('lq-pending-user',u)}catch(_){}
    const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
-   if(error)m.textContent=error.message;else if(!data.session)m.textContent='Check your email for a link to confirm your account, then come back and sign in.'}
-  else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)m.textContent=/confirm/i.test(error.message)?'Confirm your email first: check your inbox for the link.':error.message;else{m.textContent='';$('#auPass').value='';toast('Signed in')}}}
+   if(error){if(/password/i.test(error.message))pwGear('auGear','weak');m.textContent=error.message}else if(data.session)pwWin();else m.textContent='Check your email for a link to confirm your account, then come back and sign in.'}
+  else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error){if(/invalid login/i.test(error.message))pwGear('auGear','door');m.textContent=/confirm/i.test(error.message)?'Confirm your email first: check your inbox for the link.':error.message}else{m.textContent='';$('#auPass').value='';pwGear('auGear',0);pwWin();toast('Signed in')}}}
  catch(_){m.textContent='Couldn\u2019t reach the server. Check your connection.'}finally{$('#auGo').disabled=false}};
 $('#pkGo').onclick=()=>makeProfile($('#pkUser').value);
 $('#meOut').onclick=async()=>{await cloudPush();await sb.auth.signOut();$('#acctBox').hidden=true;toast('Signed out. Your progress stays on this device.')};
