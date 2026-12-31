@@ -1,10 +1,10 @@
 name: Keep Supabase project awake
 
 # Free Supabase projects pause after about a week without activity.
-# This makes one read request each Monday so the project stays active.
+# This makes one real database read every Monday and Thursday to keep it active.
 on:
   schedule:
-    - cron: "0 9 * * 1"   # every Monday 09:00 UTC
+    - cron: "0 9 * * 1,4"   # every Monday and Thursday 09:00 UTC
   workflow_dispatch:       # lets you press "Run workflow" to test
 
 jobs:
@@ -15,7 +15,7 @@ jobs:
         # Legacy anon key from Project Settings > API Keys (public by design).
         run: |
           status=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://rzlujehwuwafnymfowjt.supabase.co/auth/v1/health" \
+            "https://rzlujehwuwafnymfowjt.supabase.co/rest/v1/profiles?select=*&limit=1" \
             -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ6bHVqZWh3dXdhZm55bWZvd2p0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODMxODEsImV4cCI6MjExMTg1OTE4MX0.2HYMlQ2eeXBNVnmhSEPwOafWu1rXOOk0_wszSO_-E4M")
           echo "HTTP $status"
           test "$status" -lt 400
