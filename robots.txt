@@ -1,3 +1,14 @@
+# No AI training on this site. Normal search engines are welcome.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: Amazonbot
+Disallow: /
+
 User-agent: *
 Allow: /
 Sitemap: https://lifequesting.netlify.app/sitemap.xml

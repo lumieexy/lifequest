@@ -884,7 +884,7 @@ nav.tabs button[aria-selected=true]{background:linear-gradient(#ffe27a,#ffc53d);
    <div class="row" style="margin-top:12px"><button class="btn" id="auGo">Sign in</button><button class="btn ghost" id="auSwitch">I'm new: create account</button></div>
    <button class="btn ghost sm" id="auForgot" style="margin-top:8px">Forgot password?</button>
    <p class="note" id="auMsg" role="status"></p>
-   <p class="note">By creating an account you agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>. Under 13? Ask a parent or guardian to agree first.</p>
+   <p class="note">By creating an account you agree to the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>. You must be 18 or older.</p>
   </div>
   <div id="acReset" hidden>
    <p class="sub" style="margin-top:8px">Choose a new password.</p>
@@ -904,7 +904,7 @@ nav.tabs button[aria-selected=true]{background:linear-gradient(#ffe27a,#ffc53d);
    <div class="row" style="margin-top:10px"><button class="btn ghost" id="acSync">☁️ Back up now</button><button class="btn ghost" data-fb="idea">💬 Feedback</button></div>
    <div class="row" style="margin-top:8px"><button class="btn ghost" id="acAdmin" hidden>📊 Admin dashboard</button><button class="btn ghost" id="meOut">Sign out</button></div>
    <div class="row" style="margin-top:8px"><button class="btn ghost sm fit" id="acDelete" style="color:var(--hp)">Delete my account</button></div>
-   <p class="note"><a href="terms.html">Terms and player rules</a> · <a href="privacy.html">Privacy policy</a></p>
+   <p class="note"><a href="terms.html">Terms and player rules</a> · <a href="privacy.html">Privacy policy</a><br>© 2026–2027 Lumi Lee. All rights reserved.</p>
   </div>
  </div>
 </div>
@@ -1819,6 +1819,46 @@ try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hos
 
 if(S)rollWeek();initSocial();
 }
+</script>
+<dialog id="age-gate" aria-labelledby="age-title" style="max-width:24rem;width:calc(100% - 32px);box-sizing:border-box;padding:24px;border:0;border-radius:16px;background:#1f2430;color:#fff;font:16px/1.5 system-ui,sans-serif">
+<h2 id="age-title" style="margin:0 0 8px;font:700 22px/1.25 system-ui,sans-serif">When were you born?</h2>
+<form id="age-form">
+<p id="age-why" style="margin:0 0 14px">Your birthday is only checked on this device. It is not saved or sent.</p>
+<label for="age-date" style="display:block;margin:0 0 6px;color:#fff;font:600 15px/1.5 system-ui,sans-serif">Date of birth</label>
+<input id="age-date" type="date" required min="1900-01-01" autocomplete="bday" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #8a93a8;border-radius:8px;background:#fff;color:#1f2430;color-scheme:light;font:16px system-ui,sans-serif">
+<button style="margin-top:14px;width:100%;background:#fff;color:#1f2430;border:0;border-radius:8px;padding:12px;font:600 16px system-ui,sans-serif;cursor:pointer">Continue</button>
+</form>
+<p id="age-no" role="alert" tabindex="-1" hidden style="margin:0">Sorry, you can’t use LifeQuesting. To have an account deleted, or if you entered the wrong date, email <a href="mailto:lumileexywork@gmail.com" style="color:#9cc2ff">lumileexywork@gmail.com</a>.</p>
+<p style="margin:14px 0 0;font-size:14px"><a href="terms.html" style="color:#9cc2ff">Terms</a> · <a href="privacy.html" style="color:#9cc2ff">Privacy policy</a></p>
+</dialog>
+<script>
+(function () {
+  // Only the answer is stored, never the birthday. "no" is kept so a second try with another date does not work.
+  var key = 'lifequest-age-v1', d = document.getElementById('age-gate'), input = document.getElementById('age-date'), answer = null;
+  function isAdult(born, now) { return new Date(born.getFullYear() + 18, born.getMonth(), born.getDate()) <= now; }
+  function refuse() {
+    document.getElementById('age-form').hidden = true;
+    document.getElementById('age-title').textContent = 'LifeQuesting is not available to you';
+    document.getElementById('age-no').hidden = false;
+  }
+  try { answer = localStorage.getItem(key); } catch (e) {}
+  if (answer === 'yes') return;
+  if (answer === 'no') refuse();
+  var n = new Date();
+  input.max = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  // Browsers let a repeated Escape close a dialog, so stop the key itself and reopen if it still closes (Android back).
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  new MutationObserver(function () { if (!d.open && answer !== 'yes') d.showModal(); }).observe(d, { attributes: true, attributeFilter: ['open'] });
+  document.getElementById('age-form').onsubmit = function (e) {
+    e.preventDefault();
+    var p = input.value.split('-').map(Number);
+    answer = isAdult(new Date(p[0], p[1] - 1, p[2]), new Date()) ? 'yes' : 'no';
+    input.value = '';
+    try { localStorage.setItem(key, answer); } catch (e) {}
+    if (answer === 'yes') d.close(); else { refuse(); document.getElementById('age-no').focus(); }
+  };
+  d.showModal();
+})();
 </script>
 <div id="pdpa-notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:36rem;margin:0 auto;padding:14px 16px;border-radius:12px;background:#1f2430;color:#fff;font:14px/1.5 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;flex-wrap:wrap">
 <span style="flex:1 1 220px">We store your sign-in session and game progress in your browser so LifeQuesting works. Read our <a href="privacy.html" style="color:#9cc2ff">privacy policy</a>, including how to contact our Data Protection Officer.</span>
