@@ -24,4 +24,4 @@
 
 ---
 
-<p align="center">Made by Lumi Lee · <a href="https://github.com/lumieexy">github.com/lumieexy</a></p>
+<p align="center">Made by Yixuelle · <a href="https://github.com/lumieexy">github.com/lumieexy</a></p>
